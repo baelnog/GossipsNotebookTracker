@@ -526,12 +526,6 @@
 		],
 		"season10": [
 			"unkown",
-			"medallion_green",
-			"medallion_red",
-			"medallion_blue",
-			"medallion_orange",
-			"medallion_purple",
-			"medallion_yellow",
 			"queen_gohma",
 			"king_dodongo",
 			"barinade",
@@ -539,7 +533,9 @@
 			"volvagia",
 			"morpha",
 			"twinrova",
-			"bongo_bongo"
+			"bongo_bongo",
+			"light_arrows",
+			"triforce"
 		],
 		"all_paths": [
 			"unkown",
