@@ -344,6 +344,18 @@
                     "bossCount": 3,
                     "itemCount": 7,
                     "bossIconSet": "season10",
+                    "bossShortcuts": {
+                        "g": "queen_gohma",
+                        "d": "king_dodongo",
+                        "b": "barinade",
+                        "p": "phantom_ganon",
+                        "v": "volvagia",
+                        "m": "morpha",
+                        "t": "twinrova",
+                        "o": "bongo_bongo",
+                        "l": "light_arrows",
+                        "h": "triforce"
+                    },
                     "itemIconSet": "logical_items",
                     "hidden": false,
                     "placeholderText": ":: Goals of the Hero ::"

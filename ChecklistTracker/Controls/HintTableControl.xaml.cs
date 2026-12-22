@@ -1,3 +1,4 @@
+using ChecklistTracker.Config;
 using ChecklistTracker.Controls.Click;
 using ChecklistTracker.Layout;
 using ChecklistTracker.ViewModel;
@@ -41,9 +42,28 @@ namespace ChecklistTracker.Controls
         private HintControl Entry;
 
         private string LeftIconSet { get; set; }
+        private IDictionary<string, string>? LeftShortcuts { get; set; }
+
         private string RightIconSet { get; set; }
 
-        internal HintTableControl(int hintCount, int hintColumns, int totalWidth, int leftItems, int rightItems, int itemWidth, int itemHeight, bool showCounter, Thickness padding, ITextStyle textParams, string rightIconSet, string leftIconSet, string? labelSet, string[]? labelsFilter, bool allowOverflow = false, string placeholderText = "")
+        internal HintTableControl(
+            int hintCount,
+            int hintColumns,
+            int totalWidth,
+            int leftItems,
+            int rightItems,
+            int itemWidth,
+            int itemHeight,
+            bool showCounter,
+            Thickness padding,
+            ITextStyle textParams,
+            string rightIconSet,
+            string leftIconSet,
+            IDictionary<string, string>? leftShortcuts,
+            string? labelSet,
+            string[]? labelsFilter,
+            bool allowOverflow = false,
+            string placeholderText = "")
         {
             InitializeComponent();
 
@@ -65,6 +85,7 @@ namespace ChecklistTracker.Controls
             TotalWidth = totalWidth;
             LeftItems = leftItems;
             LeftIconSet = leftIconSet;
+            LeftShortcuts = leftShortcuts;
             RightItems = rightItems;
             RightIconSet = rightIconSet;
             ItemWidth = itemWidth;
@@ -83,6 +104,7 @@ namespace ChecklistTracker.Controls
                         CheckListViewModel.GlobalInstance!,
                         labelSet: labelSet,
                         labelsFilter: labelsFilter,
+                        leftShortcuts: leftShortcuts,
                         isEntry: true),
                     totalWidth: totalWidth,
                     itemLayout: new LayoutParams(itemWidth, itemHeight, new Thickness(0)),
@@ -157,16 +179,28 @@ namespace ChecklistTracker.Controls
 
         void AddHintControl(string text)
         {
+            var vm = new HintViewModel(
+                CheckListViewModel.GlobalInstance!,
+                leftItems: LeftItems,
+                rightItems: RightItems,
+                showCounter: ShowCounter,
+                leftIconSet: LeftIconSet,
+                rightIconSet: RightIconSet,
+                text: text
+            );
+            if (LeftShortcuts != null && text.Contains("<-"))
+            {
+                var key = text.Split("<-")[0].Trim();
+                if (LeftShortcuts.ContainsKey(key))
+                {
+                    var leftItem = LeftShortcuts[key];
+                    vm.LeftStones.First().CurrentImage = ResourceFinder.FindItem(leftItem, 1)!;
+
+                    vm.Text = text.Substring(text.IndexOf("<-") + 2);
+                }
+            }
             var hintControl = new HintControl(
-                new HintViewModel(
-                    CheckListViewModel.GlobalInstance!,
-                    leftItems: LeftItems,
-                    rightItems: RightItems,
-                    showCounter: ShowCounter,
-                    leftIconSet: LeftIconSet,
-                    rightIconSet: RightIconSet,
-                    text: text
-                ),
+                viewModel: vm,
                 totalWidth: TotalWidth,
                 itemLayout: new LayoutParams(ItemWidth, ItemHeight, new Thickness(0)),
                 padding: Padding,

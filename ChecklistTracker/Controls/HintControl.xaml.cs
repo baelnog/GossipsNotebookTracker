@@ -149,8 +149,17 @@ namespace ChecklistTracker.Controls
                 }
                 if (entry.Text.Length > 0)
                 {
+                    var text = entry.Text;
+                    if (ViewModel.LeftShortcuts != null)
+                    {
+                        var key = text.Split(' ').First()?.Trim();
+                        if (key != null && ViewModel.LeftShortcuts.ContainsKey(key))
+                        {
+                            text = text.Substring(int.Min(key.Length + 1, text.Length - 1));
+                        }
+                    }
                     var items = BaseLabelSet
-                        .Select(label => (Label: label, Score: MatchScore(entry.Text, label)))
+                        .Select(label => (Label: label, Score: MatchScore(text, label)))
                         .Where(label => label.Score != null)
                         .ToList();
 
@@ -170,13 +179,26 @@ namespace ChecklistTracker.Controls
 
         void OnQuerySubmitted(AutoSuggestBox sender, AutoSuggestBoxQuerySubmittedEventArgs e)
         {
+            var text = this.EntryBox.Text;
+            var prefix = "";
+
+            if (ViewModel.LeftShortcuts != null)
+            {
+                var key = text.Split(' ').First()?.Trim();
+                if (key != null && ViewModel.LeftShortcuts.ContainsKey(key))
+                {
+                    prefix = key + "<-";
+                    text = text.Substring(int.Min(key.Length + 1, text.Length - 1));
+                }
+            }
+
             if (e.ChosenSuggestion is Config.Label chosenLabel)
             {
-                this.EntryBox.Text = chosenLabel.name;
+                this.EntryBox.Text = prefix + chosenLabel.name;
             }
             else if (sender.IsSuggestionListOpen && sender.ItemsSource != null && sender.ItemsSource is List<Config.Label> labels && labels.Any())
             {
-                this.EntryBox.Text = labels.First().name;
+                this.EntryBox.Text = prefix + labels.First().name;
             }
             EntryBox.ItemsSource = null;
             EntryBox.IsFocusEngaged = false;

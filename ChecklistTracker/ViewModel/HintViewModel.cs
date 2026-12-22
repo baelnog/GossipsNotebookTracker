@@ -17,6 +17,7 @@ namespace ChecklistTracker.ViewModel
         internal string? LabelSet { get; set; }
         internal ISet<string>? LabelsFilter { get; set; }
         internal List<Config.Label>? BaseLabelSet { get; set; }
+        internal IDictionary<string, string>? LeftShortcuts { get; set; }
         internal int? Counter { get; set; } = null;
 
         internal ObservableCollection<HintStoneViewModel> LeftStones { get; private set; }
@@ -24,10 +25,16 @@ namespace ChecklistTracker.ViewModel
 
         internal HintViewModel(
             CheckListViewModel viewModel,
-            int leftItems = 0, int rightItems = 0,
-            string? leftIconSet = "bosses", string? rightIconSet = "sometimes",
+            int leftItems = 0,
+            int rightItems = 0,
+            string? leftIconSet = "bosses",
+            string? rightIconSet = "sometimes",
             bool showCounter = false,
-            string? labelSet = null, string[]? labelsFilter = null, string text = "", bool isEntry = false)
+            string? labelSet = null,
+            string[]? labelsFilter = null,
+            IDictionary<string, string>? leftShortcuts = null,
+            string text = "",
+            bool isEntry = false)
         {
             LeftStones = new ObservableCollection<HintStoneViewModel>();
             for (int i = 0; i < leftItems && leftIconSet != null; i++)
@@ -43,6 +50,7 @@ namespace ChecklistTracker.ViewModel
             IsEntry = isEntry;
             LabelSet = labelSet;
             LabelsFilter = labelsFilter != null ? new HashSet<string>(labelsFilter) : null;
+            LeftShortcuts = leftShortcuts;
             if (showCounter)
             {
                 Counter = 0;

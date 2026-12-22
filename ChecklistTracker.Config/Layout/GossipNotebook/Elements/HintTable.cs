@@ -15,6 +15,7 @@ namespace ChecklistTracker.Config.Layout.GossipNotebook.Elements
         public string itemIconSet { get; set; } = "sometimes";
         public string bossIconSet { get; set; } = "bosses";
         public string[]? bossIcons { get; set; }
+        public IDictionary<string, string>? bossShortcuts { get; set; }
         public bool showIcon { get; set; } = true;
         public bool inverted { get; set; } = false;
         public bool showBoss { get; set; } = false;

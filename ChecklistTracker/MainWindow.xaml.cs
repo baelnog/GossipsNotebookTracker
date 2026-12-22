@@ -286,6 +286,7 @@ namespace ChecklistTracker
                                 padding: paddingObj,
                                 textParams: new CoalescedTextStyle(locationHintTable, style),
                                 leftIconSet: locationHintTable.bossIconSet,
+                                leftShortcuts: locationHintTable.bossShortcuts,
                                 rightIconSet: locationHintTable.itemIconSet,
                                 labelSet: locationHintTable.labels,
                                 labelsFilter: locationHintTable.labelsSet,
