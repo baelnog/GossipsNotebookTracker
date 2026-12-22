@@ -213,7 +213,7 @@
 				"alias": [ "alb", "Adult Lake Bean" ]
 			},
 			{
-				"name": "Domain Child Torches and Diving",
+				"name": "Domain Child Diving and Torches",
 				"alias": [ "zdc", "Child Domain" ]
 			},
 			{
@@ -229,7 +229,7 @@
 				"alias": [ "gvl", "Valley Ledges" ]
 			},
 			{
-				"name": "BotW Dead Hand (Reward First)",
+				"name": "BotW Dead Hand (Reward + Invis)",
 				"alias": [ "botwdh", "dhbot", "Dead Hand" ]
 			},
 			{
@@ -249,7 +249,7 @@
 				"alias": [ "Spirit Crawl Space", "Child Spirit", "spcl" ]
 			},
 			{
-				"name": "Spirit Temple Adult Basement (Right + Left)",
+				"name": "Spirit Temple Adult Basement (Left + Right)",
 				"alias": [ "Spirit Temple Adult", "Adult Spirit", "spal" ]
 			},
 			{ "name": "Royal Family Tomb" },
