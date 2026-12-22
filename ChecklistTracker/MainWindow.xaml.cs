@@ -352,6 +352,7 @@ namespace ChecklistTracker
                             itemCount = hintTable.itemCount;
                         }
 
+                        var hints = new List<HintControl>();
                         for (int i = 0; i < sometimesHintTable.hintNumber; i++)
                         {
                             var textParams = new CoalescedTextStyle(sometimesHintTable, style);
@@ -373,7 +374,14 @@ namespace ChecklistTracker
                                 placeholderText: sometimesHintTable.placeholderText);
                             hintControl.Width = elementWidth;
 
+                            hints.Add(hintControl);
+
                             tableControl.Children.Add(hintControl);
+                        }
+
+                        if (sometimesHintTable.shortcut != null)
+                        {
+                            shortcutKey[sometimesHintTable.shortcut] = new HintListRouter(hints);
                         }
 
                         tableControl.Width = (elementWidth + paddingObj.Left + paddingObj.Right) * hintTable.columns + 1;

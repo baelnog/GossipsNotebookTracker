@@ -168,7 +168,8 @@
                     "showItems": false,
                     "displayName": "Spawns",
                     "hidden": false,
-                    "placeholderText": ":: Spawn ::"
+                    "placeholderText": ":: Spawn ::",
+                    "shortcut": "c"
                 },
                 {
                     "type": "hinttable",
@@ -188,7 +189,8 @@
                     "showItems": false,
                     "displayName": "Lights",
                     "hidden": false,
-                    "placeholderText": ":: Light Arrows ::"
+                    "placeholderText": ":: Light Arrows ::",
+                    "shortcut": "l"
                 },
                 {
                     "type": "table",
@@ -422,7 +424,11 @@
                     "routedShortcuts": [
                         "p",
                         "b",
-                        "o"
+                        "o",
+                        "d",
+                        "s",
+                        "c",
+                        "l"
                     ],
                     "labelsSet": []
                 }
