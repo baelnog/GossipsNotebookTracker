@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using Windows.Networking.Vpn;
 
 namespace ChecklistTracker.ViewModel
 {
@@ -23,6 +24,8 @@ namespace ChecklistTracker.ViewModel
         internal ObservableCollection<HintStoneViewModel> LeftStones { get; private set; }
         internal ObservableCollection<HintStoneViewModel> RightStones { get; private set; }
 
+        internal ShortcutRouter? RoutedShortcuts { get; private set; }
+
         internal HintViewModel(
             CheckListViewModel viewModel,
             int leftItems = 0,
@@ -34,7 +37,8 @@ namespace ChecklistTracker.ViewModel
             string[]? labelsFilter = null,
             IDictionary<string, string>? leftShortcuts = null,
             string text = "",
-            bool isEntry = false)
+            bool isEntry = false,
+            ShortcutRouter? routedShortcuts = null)
         {
             LeftStones = new ObservableCollection<HintStoneViewModel>();
             for (int i = 0; i < leftItems && leftIconSet != null; i++)
@@ -69,6 +73,7 @@ namespace ChecklistTracker.ViewModel
                     }
                     BaseLabelSet = baseLabels;
                 }
+                RoutedShortcuts = routedShortcuts;
             }
         }
 

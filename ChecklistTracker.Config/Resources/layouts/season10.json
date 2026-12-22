@@ -230,6 +230,7 @@
                 },
                 {
                     "type": "hinttable",
+                    "shortcut": "d",
                     "position": {
                         "x": 10,
                         "y": 236
@@ -268,6 +269,7 @@
                 },
                 {
                     "type": "hinttable",
+                    "shortcut": "s",
                     "position": {
                         "x": 10,
                         "y": 288
@@ -326,6 +328,7 @@
                 {
                     "type": "hinttable",
                     "displayName": "Path Hints",
+                    "shortcut": "p",
                     "position": {
                         "x": 10,
                         "y": 366
@@ -363,6 +366,7 @@
                 {
                     "type": "hinttable",
                     "displayName": "Foolish Hints",
+                    "shortcut": "b",
                     "position": {
                         "x": 10,
                         "y": 470
@@ -382,12 +386,13 @@
                 {
                     "type": "hinttable",
                     "displayName": "Other Locations",
+                    "shortcut": "o",
                     "position": {
                         "x": 10,
-                        "y": 548
+                        "y": 576
                     },
                     "hintType": "location",
-                    "hintNumber": 16,
+                    "hintNumber": 15,
                     "width": 360,
                     "padding": 2,
                     "labels": "locations",
@@ -399,6 +404,27 @@
                     "hidden": false,
                     "allowScroll": true,
                     "placeholderText": ":: Other Locations ::"
+                },
+                {
+                    "type": "hinttable",
+                    "hintType": "location",
+                    "displayName": "Quick Input",
+                    "placeholderText": ":: Quick Input ::",
+                    "position": {
+                        "x": 10,
+                        "y": 548
+                    },
+                    "width": 360,
+                    "hintNumber": 1,
+                    "padding": 2,
+                    "color": "#ffffff",
+                    "backgroundColor": "#777777",
+                    "routedShortcuts": [
+                        "p",
+                        "b",
+                        "o"
+                    ],
+                    "labelsSet": []
                 }
             ]
         }

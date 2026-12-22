@@ -21,6 +21,10 @@ namespace ChecklistTracker.Config.Layout.GossipNotebook.Elements
         public bool inverted { get; set; }
 
         public string placeholderText { get; set; }
+
+        public string? shortcut { get; set; }
+
+        public string[]? routedShortcuts { get; set; }
     }
 
     public enum HintType

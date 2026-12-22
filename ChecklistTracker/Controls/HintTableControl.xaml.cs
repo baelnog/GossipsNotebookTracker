@@ -13,7 +13,7 @@ using Windows.UI;
 
 namespace ChecklistTracker.Controls
 {
-    public sealed partial class HintTableControl : UserControl, IDropProvider<HintControl>
+    public sealed partial class HintTableControl : UserControl, IDropProvider<HintControl>, IRoutable, IAutoCompletable
     {
         private double HintHeight { get; set; }
 
@@ -63,7 +63,9 @@ namespace ChecklistTracker.Controls
             string? labelSet,
             string[]? labelsFilter,
             bool allowOverflow = false,
-            string placeholderText = "")
+            string placeholderText = "",
+            string? shortcut = null,
+            ShortcutRouter? routedShortcuts = null)
         {
             InitializeComponent();
 
@@ -105,7 +107,8 @@ namespace ChecklistTracker.Controls
                         labelSet: labelSet,
                         labelsFilter: labelsFilter,
                         leftShortcuts: leftShortcuts,
-                        isEntry: true),
+                        isEntry: true,
+                        routedShortcuts: routedShortcuts),
                     totalWidth: totalWidth,
                     itemLayout: new LayoutParams(itemWidth, itemHeight, new Thickness(0)),
                     padding: Padding,
@@ -143,8 +146,11 @@ namespace ChecklistTracker.Controls
             if (!string.IsNullOrWhiteSpace(sender.Text))
             {
                 var text = sender.Text;
-                AddHintControl(text);
                 sender.Text = "";
+                if (this.Entry.ViewModel.RoutedShortcuts == null)
+                {
+                    AddHintControl(text);
+                }
             }
         }
 
@@ -244,6 +250,21 @@ namespace ChecklistTracker.Controls
         public void OnDataDroppedTo(HintControl data)
         {
             CopyHintControl(data);
+        }
+
+        public void RouteText(string text)
+        {
+            AddHintControl(text);
+        }
+
+        public IList<object> GetAutoCompleteCandidates(string text)
+        {
+            return Entry.GetAutoCompleteCandidates(text);
+        }
+
+        public string GetCompletedText(string rawText, object selection, IList<object>? suggestions)
+        {
+            return Entry.GetCompletedText(rawText, selection, suggestions);
         }
 
         private class HintControlDragProvider : IDragProvider<HintControl>

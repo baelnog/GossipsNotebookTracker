@@ -10,10 +10,11 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Windows.UI;
+using static System.Net.Mime.MediaTypeNames;
 
 namespace ChecklistTracker.Controls
 {
-    public sealed partial class HintControl : UserControl
+    public sealed partial class HintControl : UserControl, IAutoCompletable
     {
         public double FullHeight { get; set; }
         public double TextWidth { get; set; }
@@ -135,6 +136,17 @@ namespace ChecklistTracker.Controls
             return [aliasScore, (double)0 - nameScore];
         }
 
+        private IRoutable? GetRoute(ref string text)
+        {
+            if (ViewModel.RoutedShortcuts != null)
+            {
+                var route = text.Split(" ").First().Trim();
+                text = text.Substring(route.Length).TrimStart();
+                return ViewModel.RoutedShortcuts.GetRoute(route);
+            }
+            return null;
+        }
+
         void OnTextChanged(UIElement sender, AutoSuggestBoxTextChangedEventArgs e)
         {
             if (sender is AutoSuggestBox entry)
@@ -147,61 +159,94 @@ namespace ChecklistTracker.Controls
                 {
                     return;
                 }
-                if (entry.Text.Length > 0)
-                {
-                    var text = entry.Text;
-                    if (ViewModel.LeftShortcuts != null)
-                    {
-                        var key = text.Split(' ').First()?.Trim();
-                        if (key != null && ViewModel.LeftShortcuts.ContainsKey(key))
-                        {
-                            text = text.Substring(int.Min(key.Length + 1, text.Length - 1));
-                        }
-                    }
-                    var items = BaseLabelSet
-                        .Select(label => (Label: label, Score: MatchScore(text, label)))
-                        .Where(label => label.Score != null)
-                        .ToList();
+                var text = entry.Text;
+                var route = GetRoute(ref text);
 
-                    items.Sort((label1, label2) =>
-                    {
-                        if (label1.Score![0] != label2.Score![0])
-                        {
-                            return label2.Score[0].CompareTo(label1.Score[0]);
-                        }
-                        return label2.Score[1].CompareTo(label1.Score[1]);
-                    });
-
-                    EntryBox.ItemsSource = items.Select(label => label.Label).ToList();
-                }
+                EntryBox.ItemsSource = (route as IAutoCompletable)?.GetAutoCompleteCandidates(text)
+                                       ?? GetAutoCompleteCandidates(text);
             }
         }
 
-        void OnQuerySubmitted(AutoSuggestBox sender, AutoSuggestBoxQuerySubmittedEventArgs e)
+        public IList<object> GetAutoCompleteCandidates(string text)
         {
-            var text = this.EntryBox.Text;
-            var prefix = "";
-
             if (ViewModel.LeftShortcuts != null)
             {
                 var key = text.Split(' ').First()?.Trim();
                 if (key != null && ViewModel.LeftShortcuts.ContainsKey(key))
                 {
-                    prefix = key + "<-";
                     text = text.Substring(int.Min(key.Length + 1, text.Length - 1));
                 }
             }
+            var items = BaseLabelSet
+                .Select(label => (Label: label, Score: MatchScore(text, label)))
+                .Where(label => label.Score != null)
+                .ToList();
 
-            if (e.ChosenSuggestion is Config.Label chosenLabel)
+            items.Sort((label1, label2) =>
             {
-                this.EntryBox.Text = prefix + chosenLabel.name;
-            }
-            else if (sender.IsSuggestionListOpen && sender.ItemsSource != null && sender.ItemsSource is List<Config.Label> labels && labels.Any())
+                if (label1.Score![0] != label2.Score![0])
+                {
+                    return label2.Score[0].CompareTo(label1.Score[0]);
+                }
+                return label2.Score[1].CompareTo(label1.Score[1]);
+            });
+
+            return items.Select(label => label.Label).ToList<object>();
+        }
+
+        void OnQuerySubmitted(AutoSuggestBox sender, AutoSuggestBoxQuerySubmittedEventArgs e)
+        {
+            var text = this.EntryBox.Text;
+            var router = GetRoute(ref text);
+
+            object selection = e.ChosenSuggestion;
+            IList<object>? suggestions = null;
+            if (sender.IsSuggestionListOpen && sender.ItemsSource is List<object> labels && labels.Count > 0)
             {
-                this.EntryBox.Text = prefix + labels.First().name;
+                suggestions = labels;
             }
+
+            var result = (router as IAutoCompletable)?.GetCompletedText(text, selection, suggestions)
+                ?? GetCompletedText(text, selection, suggestions);
+
+            if (router != null)
+            {
+                router.RouteText(result);
+                this.EntryBox.Text = "";
+            }
+            else
+            {
+                this.EntryBox.Text = result;
+            }
+
             EntryBox.ItemsSource = null;
             EntryBox.IsFocusEngaged = false;
         }
+
+        public string GetCompletedText(string rawText, object selection, IList<object>? suggestions)
+        {
+            var prefix = "";
+
+            if (ViewModel.LeftShortcuts != null)
+            {
+                var key = rawText.Split(' ').First()?.Trim();
+                if (key != null && ViewModel.LeftShortcuts.ContainsKey(key))
+                {
+                    prefix = key + "<-";
+                    rawText = rawText.Substring(int.Min(key.Length + 1, rawText.Length - 1));
+                }
+            }
+
+            if (selection is Config.Label chosenLabel)
+            {
+                return prefix + chosenLabel.name;
+            }
+            else if (suggestions?.Count > 0 && suggestions.First() is Config.Label label)
+            {
+                return prefix + label.name;
+            }
+            return rawText;
+        }
+
     }
 }

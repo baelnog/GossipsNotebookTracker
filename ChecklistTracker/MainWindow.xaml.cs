@@ -196,6 +196,7 @@ namespace ChecklistTracker
             this.Layout.Background = new SolidColorBrush(windowStyle.TextBackgroundColor?.ToColor() ?? throw new ArgumentNullException("BackgroundColor is not set."));
             this.Title = layout.Style.Title ?? style.Title;
 
+            var shortcutKey = new Dictionary<string, IRoutable>();
             foreach (var component in layout.Components)
             {
                 if (component is Config.Layout.GossipNotebook.Elements.Label compLabel)
@@ -291,8 +292,14 @@ namespace ChecklistTracker
                                 labelSet: locationHintTable.labels,
                                 labelsFilter: locationHintTable.labelsSet,
                                 allowOverflow: locationHintTable.allowScroll,
-                                placeholderText: locationHintTable.placeholderText);
+                                placeholderText: locationHintTable.placeholderText,
+                                shortcut: locationHintTable.shortcut,
+                                routedShortcuts: ShortcutRouter.Create(locationHintTable.routedShortcuts, shortcutKey));
 
+                        if (locationHintTable.shortcut != null)
+                        {
+                            shortcutKey[locationHintTable.shortcut] = tableControl;
+                        }
                         tableControl.SetPosition(hintTable.position);
                         this.Layout.Children.Add(tableControl);
                     }
