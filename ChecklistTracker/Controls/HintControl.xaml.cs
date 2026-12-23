@@ -239,11 +239,11 @@ namespace ChecklistTracker.Controls
 
             if (selection is Config.Label chosenLabel)
             {
-                return prefix + chosenLabel.name;
+                return prefix + chosenLabel.GetDisplay();
             }
             else if (suggestions?.Count > 0 && suggestions.First() is Config.Label label)
             {
-                return prefix + label.name;
+                return prefix + label.GetDisplay();
             }
             return rawText;
         }

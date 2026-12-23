@@ -109,7 +109,7 @@ namespace ChecklistTracker
 
         internal static string? GetLabel(string labelSet, int startingIndex)
         {
-            return Config.Value.labels[labelSet][startingIndex].name;
+            return Config.Value.labels[labelSet][startingIndex].GetDisplay();
         }
 
         internal static List<Label> GetLabels(string labelSet)

@@ -58,11 +58,11 @@ namespace ChecklistTracker.Controls
         {
             if (e.ChosenSuggestion is Config.Label chosenLabel)
             {
-                this.EntryBox.Text = chosenLabel.name;
+                this.EntryBox.Text = chosenLabel.GetDisplay();
             }
             else if (sender.IsSuggestionListOpen && sender.ItemsSource is List<Config.Label> labels && labels.Any())
             {
-                this.EntryBox.Text = labels.First().name;
+                this.EntryBox.Text = labels.First().GetDisplay();
             }
             EntryBox.ItemsSource = null;
             EntryBox.IsFocusEngaged = false;

@@ -17,51 +17,61 @@
 				"alias": [ "10 Big Poes", "Big Poes" ]
 			},
 			{
-				"name": "20 Skulls",
-				"alias": [ "20", "Skulls 20" ]
+				"name": "Kak 20 Gold Skulltulla Reward",
+				"diplay": "20 Skulls",
+				"alias": [ "20", "Skulls 20", "20 Skulls" ]
 			},
 			{
-				"name": "Adult Shooting Gallery",
+				"name": "Kak Shooting Gallery Reward",
+				"display": "Kak Archery",
 				"alias": [ "Adult Shooting Game", "Kakariko Archery", "Kak Shooting", "Kak Archery" ]
 			},
 			{
-				"name": "Anju's Chickens",
-				"alias": [ "Cuccos", "Chickens" ]
+				"name": "Kak Anju as Child",
+				"display": "Kak Chickens",
+				"alias": [ "Cuccos", "Chickens", "Kak Chickens" ]
 			},
 			{
-				"name": "Biggoron Claim Check Return",
+				"name": "DMT Biggoron",
 				"alias": [ "Claim Check", "Biggoron" ]
 			},
 			{
-				"name": "Boomerang Chest",
+				"name": "Jabu Jabus Belly Boomerang Chest",
+				"display": "JJB Boomering Chest",
 				"alias": [ "Stingers", "Jabu Stingers", "Rang Chest" ]
 			},
 			{
-				"name": "Dead Hand in the Well",
-				"alias": [ "BotW Dead Hand" ]
+				"name": "Bottom of the Well Lens of Truth Chest",
+				"display": "BotW Dead Hand",
+				"alias": [ "BotW Dead Hand", "Dead Hand" ]
 			},
 			{
-				"name": "Treasure Chest Game",
+				"name": "Market Treasure Chest Game Reward",
+				"display": "Market TCG",
 				"alias": [ "Chest Mini Game", "TCMG", "TCG", "Lens Game", "Lens Minigame" ]
 			},
 			{
-				"name": "Royal Family Tomb Chest",
-				"alias": [ "Composer's Grave Flames" ]
+				"name": "Graveyard Royal Familys Tomb Chest",
+				"display": "GY Composer Grave Chest",
+				"alias": [ "Composer's Grave Flames", "Royal Familiy Chest", "GY Composer Grave Chest" ]
 			},
 			{
-				"name": "Royal Family Tomb Song",
+				"name": "Song from Royal Familys Tomb",
+				"display": "GY Composer Song",
 				"alias": [ "Composer's Grave Song", "Composers Grave Song", "Suns Song Check", "Sun's Song Check" ]
 			},
 			{
-				"name": "Darunia's Joy",
+				"name": "GC Darunias Joy",
 				"alias": [ "Darunia", "Dancing Dad", "Papa D" ]
 			},
 			{
-				"name": "DMC Deku Scrub Bombs",
+				"name": "DMC Deku Scrub",
+				"display": "DMC Deku Scrub",
 				"alias": [ "Worst Scrub" ]
 			},
 			{
-				"name": "Fire Temple Hammer Chest",
+				"name": "Fire Temple Megaton Hammer Chest",
+				"display": "Fire Hammer Chest",
 				"alias": [ "Flare Dancer", "Fire Flare Dancer", "Fire Dancer", "Hammer Chest" ]
 			},
 			{
@@ -73,35 +83,42 @@
 				"alias": [ "Frogs 1", "Frogs in the Rain" ]
 			},
 			{
-				"name": "Goron City Left Maze Chest",
+				"name": "GC Left Maze Chest",
 				"alias": [ "GC Maze Left Chest", "GC Left Side Maze", "GC Hammer", "Hammer GC" ]
 			},
 			{
-				"name": "Goron City Smiling Pot",
+				"name": "GC Pot Freestanding PoH",
+				"display": "GC Spinning Pot",
 				"alias": [ "GC Pot", "Spinning Pot", "Goron Pot", "Goron Spinning Pot" ]
 			},
 			{
-				"name": "GTG Maze Final Chest",
-				"alias": [ "Final Chest GTG", "GTG Final Chest" ]
+				"name": "Gerudo Training Ground Maze Path Final Chest",
+				"display":  "GTG Maze Final Chest",
+				"alias": [ "Final Chest GTG", "GTG Final Chest", "GTG Maze Final Chest" ]
 			},
 			{
-				"name": "GTG Sunken Rupees",
+				"name": "Gerudo Training Ground Underwater Silver Rupee Chest",
+				"display": "GTG Toilet",
 				"alias": [ "GTG Underwater Rupees", "GTG Toilet" ]
 			},
 			{
-				"name": "Redead Grave",
-				"alias": [ "Sun's Song Grave", "Suns Song Grave", "Heart Piece Grave", "HP Grave" ]
+				"name": "Graveyard Heart Piece Grave",
+				"display": "GY Redead Grave",
+				"alias": [ "Sun's Song Grave", "Suns Song Grave", "Heart Piece Grave", "HP Grave", "GY Redead Grave" ]
 			},
 			{
-				"name": "Horseback Archery 1500",
-				"alias": [ "HBA 1500", "HBA", "1500 HBA" ]
+				"name": "GF HBA 1500 Points",
+				"display": "GF HBA 1500",
+				"alias": [ "GF HBA 1500", "HBA 1500", "HBA", "1500 HBA" ]
 			},
 			{
-				"name": "Horseback Archery",
+				"name": "GF Horseback Archery Rewards",
+				"display": "GF Horseback Archery",
 				"alias": [ "HBA" ]
 			},
 			{
-				"name": "Hyrule Castle Fairy",
+				"name": "HC Great Fairy Reward",
+				"display": "HC Fairy",
 				"alias": [ "HC Fairy", "Castle Fairy", "Dins Fairy" ]
 			},
 			{
@@ -109,39 +126,47 @@
 				"alias": [ "Pillar of Ice" ]
 			},
 			{
-				"name": "Ice Cavern Final Reward (Iron Boots)",
+				"name": "Ice Cavern Iron Boots Chest",
+				"display": "Ice Cavern Final (Irons)",
 				"alias": [ "Ice Cavern Final Reward", "IC Final" ]
 			},
 			{
-				"name": "King Zora Thawed",
+				"name": "ZD King Zora Thawed",
+				"display": "ZD KZ Thawed",
 				"alias": [ "kz", "kz thawed", "mweep" ]
 			},
 			{
-				"name": "Lake Hylia Shoot the Sun",
+				"name": "LH Sun",
+				"display": "Lake Shoot the Sun",
 				"alias": [ "LH Shoot the Sun", "LH Sun", "Shoot the Sun", "STS" ]
 			},
 			{
-				"name": "Lake Hylia Lab Dive",
+				"name": "LH Lab Dive",
 				"alias": [ "Lab Dive", "Lake Lab", "LH Lab" ]
 			},
 			{
-				"name": "Link's House Cow",
+				"name": "KF Links House Cow",
+				"display": "KF Link's House Cow",
 				"alias": [ "House Cow" ]
 			},
 			{
-				"name": "Spirit Temple Left Hand",
+				"name": "Spirit Temple Mirror Shield Chest",
+				"display": "Spirit Left Hand (Adult)",
 				"alias": [ "Left Hand Spirit", "Mirror Chest", "Spirit Left Hand", "Colossus Left Hand", "Left Hand Colossus" ]
 			},
 			{
-				"name": "Spirit Temple Right Hand",
+				"name": "Spirit Temple Silver Gauntlets Chest",
+				"display": "Spirit Right Hand (Child)",
 				"alias": [ "Right Hand Spirit", "Strength 2 Chest", "Spirit Right Hand", "Colossus Right Hand", "Right Hand Colossus" ]
 			},
 			{
-				"name": "Outside Ganon's Castle Fairy",
+				"name": "OGC Great Fairy Reward",
+				"display": "OGC Fairy",
 				"alias": [ "ogc fairy", "Outside Ganons Castle Fairy" ]
 			},
 			{
-				"name": "Shadow Trial 2",
+				"name": "Ganons Castle Shadow Trial Golden Gauntlets Chest",
+				"display": "IGC Shadow Trial 2",
 				"alias": [ "like like castle", "GC like like", "st2", "Shadow 2", "IGC Like Like" ]
 			},
 			{
@@ -149,11 +174,13 @@
 				"alias": [ "Requiem" ]
 			},
 			{
-				"name": "Sheik at Temple of Time",
+				"name": "Sheik at Temple",
+				"display": "Sheik at Temple of Time (Forest Med)",
 				"alias": [ "Prelude" ]
 			},
 			{
-				"name": "Sheik Forest Song",
+				"name": "Sheik in Forest",
+				"display": "Sheik in SFM",
 				"alias": [ "Minuet" ]
 			},
 			{
@@ -161,7 +188,7 @@
 				"alias": [ "Bolero" ]
 			},
 			{
-				"name": "Sheik in Ice Cave",
+				"name": "Sheik in Ice Cavern",
 				"alias": [ "Serenade", "Seranade" ]
 			},
 			{
@@ -169,97 +196,121 @@
 				"alias": [ "Burning Kak", "BKak", "Nocturne" ]
 			},
 			{
-				"name": "Shadow Temple Freestanding Key (Pot Key)",
+				"name": "Shadow Temple Freestanding Key",
+				"display": "Shadow Pot Key",
 				"alias": [ "Shadow Pot", "Giant Pot Shadow Key" ]
 			},
 			{
-				"name": "Lost Woods Skull Kid",
+				"name": "LW Skull Kid",
 				"alias": [ "Skull Kid", "LW Skull Kid", "SK" ]
 			},
 			{
-				"name": "Lost Woods Target in the Woods",
+				"name": "LW Target in Woods",
+				"display": "LW Target in the Woods",
 				"alias": [ "LW Target", "TITW" ]
 			},
 			{
-				"name": "Gerudo Valley Hammer Rocks",
+				"name": "GV Chest",
+				"display": "GV Hammer Rocks",
 				"alias": [ "GV Hammer", "Hammer Rocks", "Valley Hammer Rocks" ]
 			},
 			{
-				"name": "Haunted Wasteland Chest",
+				"name": "Wasteland Chest",
+				"display": "HW Chest",
 				"alias": [ "HW Chest", "Wasteland Chest", "Deep in the Wasteland" ]
 			},
 			{
-				"name": "Water BK Chest",
-				"alias": [ "Rolling Bouadling", "BK Water", "WT BK Chest" ]
+				"name": "Water Temple Boss Key Chest",
+				"display": "Water Boss Key",
+				"alias": [ "Rolling Boulder", "BK Water", "WT BK Chest" ]
 			},
 			{
-				"name": "Water River Chest",
+				"name": "Water Temple River Chest",
+				"display": "Water River Chest",
 				"alias": [ "River Chest", "WT River" ]
 			},
 			{
-				"name": "Water Central Pillar",
+				"name": "Water Temple Central Pillar Chest",
+				"display": "Water Central Pillar",
 				"alias": [ "Central Pillar", "WT Central Pillar" ]
 			},
 			{
-				"name": "ZF Bottom",
+				"name": "ZF Bottom Freestanding PoH",
+				"display": "ZF Bottom",
 				"alias": [ "Icy Waters", "Fountain Bottom" ]
 			},
 			{
-				"name": "Bombchu Bowling",
+				"name": "Market Bombchu Bowling Rewards",
+				"display": "Market Bombchu Bowling",
 				"alias": [ "bb" ]
 			},
 			{
-				"name": "Lake Roof and Fishing",
-				"alias": [ "alb", "Adult Lake Bean" ]
+				"name": "LH Adult Bean Destination Checks",
+				"display": "LH Bean (Roof and Fishing)",
+				"alias": [ "alb", "Adult Lake Bean", "Lake Bean" ]
 			},
 			{
-				"name": "Domain Child Diving and Torches",
+				"name": "ZD Child Checks",
+				"dispay": "ZD Child (Diving and Torches)",
 				"alias": [ "zdc", "Child Domain" ]
 			},
 			{
-				"name": "Fire Temple Hammer Loop",
+				"name": "Fire Temple Lower Loop",
+				"display": "Fire Basement Loop",
 				"alias": [ "Fire Basement", "Fire Loop", "fhl" ]
 			},
 			{
-				"name": "Castle Great Fairies",
+				"name": "Castle Fairy Checks",
+				"display": "Castle Fairies",
 				"alias": [ "Castle Fairies", "Fairies", "cgf" ]
 			},
 			{
-				"name": "Gerudo Valley Ledges",
+				"name": "GV Pieces of Heart Ledges",
+				"display": "GV Ledges",
 				"alias": [ "gvl", "Valley Ledges" ]
 			},
 			{
-				"name": "BotW Dead Hand (Reward + Invis)",
+				"name": "Bottom of the Well Dead Hand Room",
+				"display": "BotW Dead Hand (Reward + Invis)",
 				"alias": [ "botwdh", "dhbot", "Dead Hand" ]
 			},
 			{
-				"name": "Spirit Trial (Switch + Invis)",
-				"alias": [ "Spirit Trial", "gcspt" ]
+				"name": "Ganons Castle Spirit Trial Chests",
+				"display": "IGC Spirit Trial (Switch + Invis)",
+				"alias": [ "Spirit Trial", "gcspt", "igcspt" ]
 			},
 			{
-				"name": "Shadow Temple Like Like (Left + Right)",
+				"name": "Shadow Temple Invisible Blades Chests",
+				"display": "Shadow Like Like (Left + Right)",
 				"alias": [ "stll", "Shadow Temple Blades", "Invisible Blades" ]
 			},
 			{
-				"name": "Shadow Temple Dins Checks (Left + Right)",
+				"name": "Shadow Temple Spike Walls Room",
+				"display": "Shadow Dins Checks (Left + Right)",
 				"alias": [ "Shadow Temple Spiked Walls", "Shadow Spike Walls", "Shadow Dins", "stsw" ]
 			},
 			{
-				"name": "Spirit Temple Child Basement (Left + Right)",
+				"name": "Spirit Temple Child Lower",
+				"display": "Spirit Child Basement (Left + Right)",
 				"alias": [ "Spirit Crawl Space", "Child Spirit", "spcl" ]
 			},
 			{
-				"name": "Spirit Temple Adult Basement (Left + Right)",
+				"name": "Spirit Temple Adult Lower",
+				"display": "Spirit Adult Basement (Left + Right)",
 				"alias": [ "Spirit Temple Adult", "Adult Spirit", "spal" ]
 			},
-			{ "name": "Royal Family Tomb" },
-			{ "name": "Composers Grave" },
 			{
-				"name": "Water Temple Dark Link + River",
+				"name": "Graveyard Royal Family Tomb Contents",
+				"display": "GY Royal Family Tomb"
+			},
+			{
+				"name": "Water Temple River Loop Chests",
+				"display": "Water Dark Link + River",
 				"alias": [ "wtdl", "Dark Link Loop", "Water Dark Link" ]
 			},
 			{
-				"name": "Spirit Temple Hands (Child + Adult)",
+				"name": "Spirit Temple Colossus Hands",
+				"display": "Spirit Hands (Child + Adult)",
 				"alias": [ "Spirit Hands", "Colossus Hands", "sph" ]
 			},
 
