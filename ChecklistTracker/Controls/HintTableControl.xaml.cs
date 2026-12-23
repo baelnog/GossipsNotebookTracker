@@ -194,15 +194,15 @@ namespace ChecklistTracker.Controls
                 rightIconSet: RightIconSet,
                 text: text
             );
-            if (LeftShortcuts != null && text.Contains("<-"))
+            if (LeftShortcuts != null && text.Contains(" "))
             {
-                var key = text.Split("<-")[0].Trim();
+                var key = text.Split(" ")[0].Trim();
                 if (LeftShortcuts.ContainsKey(key))
                 {
                     var leftItem = LeftShortcuts[key];
                     vm.LeftStones.First().CurrentImage = ResourceFinder.FindItem(leftItem, 1)!;
 
-                    vm.Text = text.Substring(text.IndexOf("<-") + 2);
+                    vm.Text = text.Substring(text.IndexOf(" ") + 1);
                 }
             }
             var hintControl = new HintControl(

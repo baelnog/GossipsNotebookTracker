@@ -103,6 +103,7 @@ namespace ChecklistTracker.Controls
 
             this.EntryBox.TextChanged += OnTextChanged;
             this.EntryBox.QuerySubmitted += OnQuerySubmitted;
+            this.EntryBox.SuggestionChosen += OnSuggestionChosen;
             this.Width = totalWidth;// TextWidth + (ViewModel.RightStones.Count + ViewModel.LeftStones.Count) * itemLayout.Width + itemLayout.Padding.Left + itemLayout.Padding.Right;
         }
 
@@ -232,7 +233,7 @@ namespace ChecklistTracker.Controls
                 var key = rawText.Split(' ').First()?.Trim();
                 if (key != null && ViewModel.LeftShortcuts.ContainsKey(key))
                 {
-                    prefix = key + "<-";
+                    prefix = key + " ";
                     rawText = rawText.Substring(int.Min(key.Length + 1, rawText.Length - 1));
                 }
             }
@@ -246,6 +247,28 @@ namespace ChecklistTracker.Controls
                 return prefix + label.GetDisplay();
             }
             return rawText;
+        }
+
+        private void OnSuggestionChosen(AutoSuggestBox sender, AutoSuggestBoxSuggestionChosenEventArgs args)
+        {
+            var text = sender.Text;
+            var origText = text;
+            var router = GetRoute(ref text);
+            var prefix = origText.Substring(0, origText.Length - text.Length);
+            var selection = args.SelectedItem;
+
+            var newText = prefix;
+            if (router is IAutoCompletable autoRouter)
+            {
+                var afterPrefix = origText.Substring(origText.IndexOf(" ") + 1);
+                newText += autoRouter.GetCompletedText(afterPrefix, selection, null);
+            }
+            else if(selection is Config.Label chosenLabel)
+            {
+                newText += GetCompletedText(origText, selection, null);
+            }
+
+            this.EntryBox.Text = newText;
         }
 
     }
