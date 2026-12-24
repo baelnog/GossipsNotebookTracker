@@ -58,7 +58,7 @@ public static class ImageProcessor
             contrast: scale,
             invertStyle: SKHighContrastConfigInvertStyle.NoInvert);
 
-        canvas.DrawBitmap(image, 0, 0, paint);
+        canvas.DrawBitmap(image, 0, 0, SKSamplingOptions.Default, paint);
         canvas.Flush();
         canvas.Save();
         return newImage;
