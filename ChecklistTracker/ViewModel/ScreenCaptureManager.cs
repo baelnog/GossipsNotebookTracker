@@ -18,14 +18,14 @@ namespace ChecklistTracker.ViewModel
 
         public ObservableCollection<Display> AvailableDisplays { get; private set; }
 
-        private Dictionary<int, Task<IScreenCapture>> _ScreenCaptures = new ();
+        private Dictionary<string, Task<IScreenCapture>> _ScreenCaptures = new ();
         private ConcurrentDictionary<(IScreenCapture, Rectangle), ICaptureZone> _CaptureZones = new();
 
         private readonly Lazy<IScreenCaptureService> ScreenCaptureService = new Lazy<IScreenCaptureService>(InitCaptureService);
             
         private readonly UserConfig UserConfig;
 
-        public int SelectedScreenIndex { get; set; }
+        public string SelectedScreenId { get; set; }
 
         public string ScreenShotDisplayString { get; set; }
 
@@ -50,12 +50,12 @@ namespace ChecklistTracker.ViewModel
 
             foreach (var display in displays)
             {
-                _ScreenCaptures.Add(display.Index, InitializeScreenCapture(display));
+                _ScreenCaptures.Add(display.Id, InitializeScreenCapture(display));
                 if (DisplayHardwareMapper.TryGetHardwareId(display.DeviceName, out var hardwareId))
                 {
                     if (hardwareId == userConfig.ScreenShotScreen)
                     {
-                        SelectedScreenIndex = display.Index;
+                        SelectedScreenId = display.Id;
                         DisplayHardwareMapper.TryGetDeviceString(display.DeviceName, out var displayString);
                         ScreenShotDisplayString = displayString ?? display.DeviceName;
                     }
@@ -67,10 +67,10 @@ namespace ChecklistTracker.ViewModel
 
         private void ScreenCaptureManager_PropertyChanged(object? sender, PropertyChangedEventArgs e)
         {
-            if (e.PropertyName == nameof(SelectedScreenIndex))
+            if (e.PropertyName == nameof(SelectedScreenId))
             {
                 var selectedDevice = AvailableDisplays
-                    .Where(d => d.Index == SelectedScreenIndex)
+                    .Where(d => d.Id == SelectedScreenId)
                     .FirstOrDefault();
 
                 if (DisplayHardwareMapper.TryGetHardwareId(selectedDevice.DeviceName, out var deviceId))
@@ -118,7 +118,7 @@ namespace ChecklistTracker.ViewModel
 
         public async Task<SoftwareBitmap?> DoCapture(Rectangle clipRegion)
         {
-            var screen = await _ScreenCaptures[SelectedScreenIndex];
+            var screen = await _ScreenCaptures[SelectedScreenId];
             var captureZone = _CaptureZones.GetOrAdd((screen, clipRegion), (key) => RegisterCaptureZone(key.Item1, key.Item2));
 
             if (!DoCaptureScreen(screen))

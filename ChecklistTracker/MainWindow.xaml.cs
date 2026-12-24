@@ -156,9 +156,9 @@ namespace ChecklistTracker
                     {
                         Text = deviceString,
                         GroupName = "Display",
-                        IsChecked = display.Index == ScreenCaptureManager.SelectedScreenIndex
+                        IsChecked = display.Id == ScreenCaptureManager.SelectedScreenId
                     };
-                    item.Click += (s, e) => ScreenCaptureManager.SelectedScreenIndex = display.Index;
+                    item.Click += (s, e) => ScreenCaptureManager.SelectedScreenId = display.Id;
                     ScreenCaptureList.Items.Add(item);
                 }
             }
