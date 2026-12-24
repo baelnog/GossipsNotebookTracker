@@ -48,6 +48,7 @@ namespace ChecklistTracker.ViewModel
             var displays = ScreenCaptureService.Value.GetDisplays(graphicsCard).ToList();
             AvailableDisplays = new ObservableCollection<Display>(displays);
 
+            string? selectedDisplayId = null;
             foreach (var display in displays)
             {
                 _ScreenCaptures.Add(display.Id, InitializeScreenCapture(display));
@@ -55,12 +56,20 @@ namespace ChecklistTracker.ViewModel
                 {
                     if (hardwareId == userConfig.ScreenShotScreen)
                     {
-                        SelectedScreenId = display.Id;
-                        DisplayHardwareMapper.TryGetDeviceString(display.DeviceName, out var displayString);
-                        ScreenShotDisplayString = displayString ?? display.DeviceName;
+                        selectedDisplayId = display.Id;
                     }
                 }
             }
+
+            if (selectedDisplayId == null)
+            {
+                selectedDisplayId = _ScreenCaptures.First().Key;
+            }
+            SelectedScreenId = selectedDisplayId!;
+
+            var selectedDisplay = AvailableDisplays.Where(disp => disp.Id == SelectedScreenId).First();
+            DisplayHardwareMapper.TryGetDeviceString(selectedDisplay.DeviceName, out var displayString);
+            ScreenShotDisplayString = displayString ?? selectedDisplay.DeviceName;
 
             PropertyChanged += ScreenCaptureManager_PropertyChanged;
         }
@@ -75,7 +84,7 @@ namespace ChecklistTracker.ViewModel
 
                 if (DisplayHardwareMapper.TryGetHardwareId(selectedDevice.DeviceName, out var deviceId))
                 {
-                    UserConfig.ScreenShotScreen = deviceId;
+                    UserConfig.ScreenShotScreen = deviceId!;
                     DisplayHardwareMapper.TryGetDeviceString(selectedDevice.DeviceName, out var displayString);
                     ScreenShotDisplayString = displayString ?? selectedDevice.DeviceName;
                 }
