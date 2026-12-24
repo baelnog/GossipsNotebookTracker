@@ -27,6 +27,7 @@
     <PackageVersion Include="NReco.Logging.File" Version="1.4.0" />
     <PackageVersion Include="ScreenCapture.NET" Version="4.0.0" />
     <PackageVersion Include="ScreenCapture.NET.DX11" Version="4.0.0" />
+    <PackageVersion Include="ScreenCapture.NET.WGC" Version="4.0.0" />
     <PackageVersion Include="ScreenCapturer" Version="3.0.1" />
     <PackageVersion Include="SharpHook" Version="8.0.3" />
     <PackageVersion Include="SkiaSharp" Version="4.159.0" />

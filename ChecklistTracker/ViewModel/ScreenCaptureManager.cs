@@ -7,6 +7,7 @@ using System.Collections.Concurrent;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Drawing;
+using Windows.Foundation.Diagnostics;
 using Windows.Graphics.Imaging;
 
 namespace ChecklistTracker.ViewModel
@@ -17,24 +18,34 @@ namespace ChecklistTracker.ViewModel
 
         public ObservableCollection<Display> AvailableDisplays { get; private set; }
 
-        private Dictionary<int, Task<DX11ScreenCapture>> _ScreenCaptures = new ();
-        private ConcurrentDictionary<(DX11ScreenCapture, Rectangle), CaptureZone<ColorBGRA>> _CaptureZones = new();
+        private Dictionary<int, Task<IScreenCapture>> _ScreenCaptures = new ();
+        private ConcurrentDictionary<(IScreenCapture, Rectangle), ICaptureZone> _CaptureZones = new();
 
-        private readonly DX11ScreenCaptureService ScreenCaptureService = new DX11ScreenCaptureService();
+        private readonly Lazy<IScreenCaptureService> ScreenCaptureService = new Lazy<IScreenCaptureService>(InitCaptureService);
+            
         private readonly UserConfig UserConfig;
 
         public int SelectedScreenIndex { get; set; }
 
         public string ScreenShotDisplayString { get; set; }
 
+        private static IScreenCaptureService InitCaptureService()
+        {
+            if (WGCScreenCaptureService.IsSupported())
+            {
+                return new WGCScreenCaptureService();
+            }
+            return new DX11ScreenCaptureService();
+        }
+
         public ScreenCaptureManager(UserConfig userConfig)
         {
             this.UserConfig = userConfig;
             // Get all available graphics cards
-            IEnumerable<GraphicsCard> graphicsCards = ScreenCaptureService.GetGraphicsCards();
+            IEnumerable<GraphicsCard> graphicsCards = ScreenCaptureService.Value.GetGraphicsCards();
             var graphicsCard = graphicsCards.FirstOrDefault();
             // Get the displays from the graphics card(s) you are interested in
-            var displays = ScreenCaptureService.GetDisplays(graphicsCard).ToList();
+            var displays = ScreenCaptureService.Value.GetDisplays(graphicsCard).ToList();
             AvailableDisplays = new ObservableCollection<Display>(displays);
 
             foreach (var display in displays)
@@ -71,25 +82,38 @@ namespace ChecklistTracker.ViewModel
             }
         }
 
-        private async Task<DX11ScreenCapture> InitializeScreenCapture(Display display)
+        private async Task<IScreenCapture> InitializeScreenCapture(Display display)
         {
-            return await Task.Run(() => ScreenCaptureService.GetScreenCapture(display));
+            return await Task.Run(() => ScreenCaptureService.Value.GetScreenCapture(display));
         }
 
-        private SoftwareBitmap? DoCapture(CaptureZone<ColorBGRA> captureZone)
+        private SoftwareBitmap? DoCaptureZone(ICaptureZone captureZone)
         {
             using (var frame = captureZone.AcquireFrame())
             {
-                var i0 = frame.Image[0, 0];
-
-                if (!frame.RawBuffer.ContainsAnyExceptInRange((byte)0, (byte)0))
-                {
-                    return null;
-                }
-
                 return frame.CopyImage().ToSoftwareBitmap();
             }
 
+        }
+
+        private bool DoCaptureScreen(IScreenCapture screen, bool isRetry = false)
+        {
+            var result = screen.CaptureScreen();
+            switch(result)
+            {
+                case CaptureResult.NewFrame:
+                    return true;
+                case CaptureResult.Restarting:
+                    Logging.WriteLine($"Didn't capture screenshot with {result}, retrying: {!isRetry}.");
+                    return isRetry ? false : DoCaptureScreen(screen, isRetry: true);
+                case CaptureResult.Failed:
+                case CaptureResult.Unavailable:
+                    Logging.WriteLine($"Didn't capture screenshot with {result}.", screen.LastError!);
+                    return false;
+                default:
+                    Logging.WriteLine($"Didn't capture screenshot with {result}.");
+                    return false;
+            }
         }
 
         public async Task<SoftwareBitmap?> DoCapture(Rectangle clipRegion)
@@ -97,13 +121,16 @@ namespace ChecklistTracker.ViewModel
             var screen = await _ScreenCaptures[SelectedScreenIndex];
             var captureZone = _CaptureZones.GetOrAdd((screen, clipRegion), (key) => RegisterCaptureZone(key.Item1, key.Item2));
 
-            screen.CaptureScreen();
+            if (!DoCaptureScreen(screen))
+            {
+                return null;
+            }
 
-            var bitmap = DoCapture(captureZone);
+            var bitmap = DoCaptureZone(captureZone);
             if (bitmap == null)
             {
                 Logging.WriteLine("Capture failed, retrying...");
-                bitmap = DoCapture(captureZone);
+                bitmap = DoCaptureZone(captureZone);
             }
 
             if (bitmap == null)
@@ -113,7 +140,7 @@ namespace ChecklistTracker.ViewModel
             return bitmap;
         }
 
-        private CaptureZone<ColorBGRA> RegisterCaptureZone(DX11ScreenCapture screen, Rectangle clipRegion)
+        private ICaptureZone RegisterCaptureZone(IScreenCapture screen, Rectangle clipRegion)
         {
             var x = (int)(clipRegion.X * screen.Display.Width / 100.0);
             var y = (int)(clipRegion.Y * screen.Display.Height / 100.0);
