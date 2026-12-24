@@ -269,8 +269,8 @@ namespace ChecklistTracker.Controls
 
         private class HintControlDragProvider : IDragProvider<HintControl>
         {
-            internal HintControl Control;
-            internal Action<HintControl> OnRemove;
+            internal required HintControl Control;
+            internal required Action<HintControl> OnRemove;
 
             public HintControl GetDragData(MouseButton dragType)
             {
