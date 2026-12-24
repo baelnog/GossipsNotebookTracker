@@ -23,7 +23,7 @@
 
     public static class CircularQueueExtensions
     {
-        public static CircularQueue<T> ToCircularQueue<T>(this IEnumerable<T> me)
+        public static CircularQueue<T> ToCircularQueue<T>(this IEnumerable<T> me) where T : notnull
         {
             return new CircularQueue<T>(me);
         }
