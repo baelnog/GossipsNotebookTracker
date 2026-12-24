@@ -13,7 +13,7 @@ namespace ChecklistTracker.Config
         public bool ShowMenuBar { get; set; } = true;
 
         [JsonPropertyName("screenshotScreenName")]
-        public string ScreenShotScreen { get; set; } = @"\\.\DISPLAY1";
+        public string ScreenShotScreen { get; set; } = @"";
 
         [JsonPropertyName("layout")]
         public string LayoutPath { get; set; } = "layouts\\season10.json";
