@@ -78,16 +78,16 @@ namespace ChecklistTracker.ViewModel
 
         private SoftwareBitmap? DoCapture(CaptureZone<ColorBGRA> captureZone)
         {
-            using (captureZone.Lock())
+            using (var frame = captureZone.AcquireFrame())
             {
-                var i0 = captureZone.Image[0, 0];
+                var i0 = frame.Image[0, 0];
 
-                if (!captureZone.RawBuffer.ContainsAnyExceptInRange((byte)0, (byte)0))
+                if (!frame.RawBuffer.ContainsAnyExceptInRange((byte)0, (byte)0))
                 {
                     return null;
                 }
 
-                return captureZone.Image.ToSoftwareBitmap();
+                return frame.CopyImage().ToSoftwareBitmap();
             }
 
         }
@@ -115,9 +115,6 @@ namespace ChecklistTracker.ViewModel
 
         private CaptureZone<ColorBGRA> RegisterCaptureZone(DX11ScreenCapture screen, Rectangle clipRegion)
         {
-            var xFactor = 1.0 / screen.Display.Width;
-            var yFactor = 1.0 / screen.Display.Height;
-
             var x = (int)(clipRegion.X * screen.Display.Width / 100.0);
             var y = (int)(clipRegion.Y * screen.Display.Height / 100.0);
             var width = (int)(clipRegion.Width * screen.Display.Width / 100.0);
@@ -125,7 +122,7 @@ namespace ChecklistTracker.ViewModel
 
             // Register the regions you want to capture on the screen
             // Capture the whole screen
-            return screen.RegisterCaptureZone(x, y, width, height);
+            return screen.RegisterCaptureZone(new CaptureRegion(x, y, width, height));
         }
 
     }
