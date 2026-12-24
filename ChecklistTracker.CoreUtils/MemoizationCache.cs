@@ -20,7 +20,7 @@ namespace ChecklistTracker.LogicProvider.DataFiles.Settings
             }
         }
 
-        public Func<TArgument, TResult> Memoize<TArgument, TResult>(string name, Func<TArgument, TResult> func)
+        public Func<TArgument, TResult> Memoize<TArgument, TResult>(string name, Func<TArgument, TResult> func) where TArgument : notnull
         {
             var cache = new ConcurrentDictionary<TArgument, TResult>();
             var reentranceCheck = new ConcurrentDictionary<TArgument, bool>();
