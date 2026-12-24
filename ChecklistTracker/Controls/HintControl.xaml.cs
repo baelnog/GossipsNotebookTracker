@@ -178,6 +178,12 @@ namespace ChecklistTracker.Controls
                     text = text.Substring(int.Min(key.Length + 1, text.Length - 1));
                 }
             }
+
+            if (BaseLabelSet == null)
+            {
+                return new List<object>();
+            }
+
             var items = BaseLabelSet
                 .Select(label => (Label: label, Score: MatchScore(text, label)))
                 .Where(label => label.Score != null)
