@@ -11,13 +11,12 @@ using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
+using Microsoft.Windows.Storage.Pickers;
 using SharpHook;
 using System.Diagnostics.Contracts;
 using System.Drawing;
 using System.Reflection;
 using Windows.Graphics;
-using Windows.Storage.Pickers;
-
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
 
@@ -411,15 +410,13 @@ namespace ChecklistTracker
         private void MenuOpenLayout(object sender, RoutedEventArgs e)
         {
             // Create a file picker
-            var openPicker = new Windows.Storage.Pickers.FileOpenPicker();
+            var openPicker = new FileOpenPicker(AppWindow.Id)
+            {
+                SuggestedFolder = $"{TrackerConfig.ProgramDir}\\layouts",
 
-            var hWnd = WinRT.Interop.WindowNative.GetWindowHandle(this);
-
-            // Initialize the file picker with the window handle (HWND).
-            WinRT.Interop.InitializeWithWindow.Initialize(openPicker, hWnd);
-
-            // Set options for your file picker
-            openPicker.ViewMode = PickerViewMode.List;
+                // Set options for your file picker
+                ViewMode = PickerViewMode.List
+            };
             openPicker.FileTypeFilter.Add(".json");
 
             // Open the picker for the user to pick a file
@@ -465,17 +462,14 @@ namespace ChecklistTracker
         private void MenuLoadSettings(object sender, RoutedEventArgs e)
         {
             // Create a file picker
-            var openPicker = new Windows.Storage.Pickers.FileOpenPicker();
+            var openPicker = new FileOpenPicker(AppWindow.Id)
+            {
+                SettingsIdentifier = "ChecklistTracker",
+                SuggestedFolder = $"{TrackerConfig.ProgramDir}\\settings",
 
-            var hWnd = WinRT.Interop.WindowNative.GetWindowHandle(this);
-
-            // Initialize the file picker with the window handle (HWND).
-            WinRT.Interop.InitializeWithWindow.Initialize(openPicker, hWnd);
-
-            openPicker.SettingsIdentifier = "ChecklistTracker";
-
-            // Set options for your file picker
-            openPicker.ViewMode = PickerViewMode.List;
+                // Set options for your file picker
+                ViewMode = PickerViewMode.List
+            };
             openPicker.FileTypeFilter.Add(".json");
 
             // Open the picker for the user to pick a file
