@@ -17,7 +17,7 @@ namespace ChecklistTracker.Config;
 
 public partial class TrackerConfig : INotifyPropertyChanged
 {
-    public static string ProgramDir = new FileInfo(Environment.ProcessPath).Directory?.FullName ?? "wtf";
+    public static string ProgramDir = new FileInfo(Environment.ProcessPath!).Directory?.FullName ?? "wtf";
 
 #pragma warning disable 67
     public event PropertyChangedEventHandler? PropertyChanged;
@@ -70,9 +70,9 @@ public partial class TrackerConfig : INotifyPropertyChanged
 
     public static async Task<TrackerConfig> Init()
     {
-        Logging.WriteLine(Environment.ProcessPath);
-        Logging.WriteLine(Environment.CurrentDirectory);
-        Logging.WriteLine(ProgramDir);
+        Logging.WriteLine($"Environment.ProcessPath: {Environment.ProcessPath}");
+        Logging.WriteLine($"Environment.CurrentDirectory: {Environment.CurrentDirectory}");
+        Logging.WriteLine($"ProgramDir: {ProgramDir}");
 
         var userConfig = await LoadUserConfig().ConfigureAwait(false);
         var userConfigSaveTask = Task.CompletedTask;

@@ -177,7 +177,7 @@ namespace ChecklistTracker
             this.Layout.Children.Clear();
             this.Layout.CanDrag = false;
 
-            var icon = new Icon(Assembly.GetEntryAssembly().GetManifestResourceStream("ChecklistTracker.Assets.notebook.ico"));
+            var icon = new Icon(Assembly.GetEntryAssembly()!.GetManifestResourceStream("ChecklistTracker.Assets.notebook.ico")!);
             this.AppWindow.SetIcon(Win32Interop.GetIconIdFromIcon(icon.Handle));
 
             var windowStyle = new CoalescedStyle(layout.Style, style);
@@ -395,7 +395,7 @@ namespace ChecklistTracker
                         new Rectangle(screenshotElem.clipRegion[0][0], screenshotElem.clipRegion[0][1], screenshotElem.clipRegion[1][0], screenshotElem.clipRegion[1][1]),
                         new LayoutParams(screenshotElem.screenshotSize[1], screenshotElem.screenshotSize[0]),
                         Config,
-                        App.GlobalHooks,
+                        App.GlobalHooks!,
                         DispatcherQueue);
                     var control = new ScreenCaptureControl(
                         vm,
@@ -453,7 +453,7 @@ namespace ChecklistTracker
                 var result = task.Result;
                 if (result == ContentDialogResult.Primary)
                 {
-                    CheckListViewModel.GlobalInstance.Inventory.Reset();
+                    CheckListViewModel.GlobalInstance?.Inventory.Reset();
                     Config.UserConfig.TriggerLayoutReload();
                 }
             });

@@ -1,4 +1,5 @@
-﻿using ChecklistTracker.CoreUtils;
+﻿using ChecklistTracker.Config;
+using ChecklistTracker.CoreUtils;
 using System;
 using System.Diagnostics;
 using System.IO;
@@ -14,7 +15,7 @@ namespace ChecklistTracker.LogicProvider
     public class LogicFileCache
     {
 
-        private static Lazy<string> ProgramDir = new Lazy<string>(() => new FileInfo(Environment.ProcessPath).Directory!.FullName);
+        private static Lazy<string> ProgramDir = new Lazy<string>(() => TrackerConfig.ProgramDir);
         private static Lazy<DirectoryInfo> CachedRoot = new Lazy<DirectoryInfo>(() =>
         {
             return new DirectoryInfo(Path.Combine(ProgramDir.Value, "logic_cache"));

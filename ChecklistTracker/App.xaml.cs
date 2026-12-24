@@ -24,7 +24,7 @@ namespace ChecklistTracker
         private List<MainWindow> SecondaryWindows = [];
 
         private ScreenCaptureManager? ScreenCaptureManager;
-        public static TaskPoolGlobalHook GlobalHooks;
+        public static TaskPoolGlobalHook? GlobalHooks;
 
         private MainWindow? MainWindow;
 
