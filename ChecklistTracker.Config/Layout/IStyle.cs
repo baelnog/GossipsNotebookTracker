@@ -8,8 +8,6 @@
 
         public int? Height { get; }
 
-        public string? TextBackgroundColor { get; }
-
         public string? Padding { get; }
     }
 }
