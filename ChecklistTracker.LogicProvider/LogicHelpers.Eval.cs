@@ -34,7 +34,7 @@ namespace ChecklistTracker.LogicProvider
             EvalRuleAlias = Cache.Memoize<string, string?, Accessibility>("EvalRuleAlias", _EvalRuleAlias);
             CanBuy = Cache.Memoize<string, string?, Accessibility>("CanBuy", _CanBuy);
             CanAccessDrop = Cache.Memoize<string, string?, Accessibility>("CanAccessDrop", _CanAccessDrop);
-            HasBottle = Cache.Memoize<string?, Accessibility>("HasBottle", _HasBottle);
+            HasBottle = Cache.Memoize<string, Accessibility>("HasBottle", _HasBottle);
             CanPlay = Cache.Memoize<string, string?, Accessibility>("CanPlay", _CanPlay);
             CanUse = Cache.Memoize<string, string?, Accessibility>("CanUse", _CanUse);
             EvalBinaryComparison = Cache.Memoize<string, string, string, string, Accessibility>("EvalBinaryComparison", _EvalBinaryComparison);
@@ -117,7 +117,7 @@ namespace ChecklistTracker.LogicProvider
                 case "had_night_start":
                     return this.SeedSettings.StartingTimeOfDay.IsNight().ToAccessibility();
                 case "has_bottle":
-                    return HasBottle(age);
+                    return HasBottle(age!);
                 case "Big_Poe":
                     return CanAccessDrop("Big_Poe", age);
                 case "Bombchu_Drop":
@@ -414,7 +414,7 @@ namespace ChecklistTracker.LogicProvider
                 "Buy_Red_Potion_for_50_Rupees",
                 "Buy_Fairy's_Spirit", }.Contains(itemName))
             {
-                conditions.Add(() => HasBottle(age));
+                conditions.Add(() => HasBottle(age!));
             }
 
             return conditions.And();
@@ -429,8 +429,8 @@ namespace ChecklistTracker.LogicProvider
             return Locations.ActiveDropLocationsByItem[dropName].AccessRules.Or(EvalAccessRuleAnyAge);
         }
 
-        Func<string?, Accessibility> HasBottle;
-        Accessibility _HasBottle(string? age)
+        Func<string, Accessibility> HasBottle;
+        Accessibility _HasBottle(string age)
         {
             return HasItem("Bottle") |
                    HasItem("Rutos_Letter") & IsLocationAvailable("Deliver Rutos Letter");
