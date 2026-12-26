@@ -8,13 +8,18 @@ using Microsoft.UI.Xaml.Media;
 using Microsoft.UI.Xaml.Media.Imaging;
 using SharpHook;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using Windows.Graphics.Imaging;
 using Rectangle = System.Drawing.Rectangle;
 
 namespace ChecklistTracker.ViewModel
 {
-    public class ScreenCaptureViewModel
+    public class ScreenCaptureViewModel: INotifyPropertyChanged
     {
+#pragma warning disable 67
+        public event PropertyChangedEventHandler? PropertyChanged;
+#pragma warning restore 67
+
         private ObservableCollection<ScreenCapture> _Screenshots { get; set; }
 
         public AdvancedCollectionView Screenshots { get; set; }

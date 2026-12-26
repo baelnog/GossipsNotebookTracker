@@ -8,14 +8,19 @@ using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using Windows.UI;
 using static System.Net.Mime.MediaTypeNames;
 
 namespace ChecklistTracker.Controls
 {
-    public sealed partial class HintControl : UserControl, IAutoCompletable
+    public sealed partial class HintControl : UserControl, IAutoCompletable, INotifyPropertyChanged
     {
+#pragma warning disable 67
+        public event PropertyChangedEventHandler? PropertyChanged;
+#pragma warning restore 67
+
         public double FullHeight { get; set; }
         public double TextWidth { get; set; }
         public double TextHeight { get; set; }
@@ -101,7 +106,7 @@ namespace ChecklistTracker.Controls
             CounterBox.Height = itemLayout.Height;
             CounterBox.VerticalAlignment = VerticalAlignment.Center;
 
-            this.EntryBox.TextChanged += OnTextChanged;
+            this.EntryBox.TextChanged += OnTextModified;
             this.EntryBox.QuerySubmitted += OnQuerySubmitted;
             this.EntryBox.SuggestionChosen += OnSuggestionChosen;
             this.Width = totalWidth;// TextWidth + (ViewModel.RightStones.Count + ViewModel.LeftStones.Count) * itemLayout.Width + itemLayout.Padding.Left + itemLayout.Padding.Right;
@@ -148,7 +153,7 @@ namespace ChecklistTracker.Controls
             return null;
         }
 
-        void OnTextChanged(UIElement sender, AutoSuggestBoxTextChangedEventArgs e)
+        void OnTextModified(UIElement sender, AutoSuggestBoxTextChangedEventArgs e)
         {
             if (sender is AutoSuggestBox entry)
             {

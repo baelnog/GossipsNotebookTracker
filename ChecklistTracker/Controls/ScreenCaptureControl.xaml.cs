@@ -5,11 +5,16 @@ using CommunityToolkit.WinUI.Collections;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
+using System.ComponentModel;
 
 namespace ChecklistTracker.Controls
 {
-    public sealed partial class ScreenCaptureControl : UserControl
+    public sealed partial class ScreenCaptureControl : UserControl, INotifyPropertyChanged
     {
+#pragma warning disable 67
+        public event PropertyChangedEventHandler? PropertyChanged;
+#pragma warning restore 67
+
         public ScreenCaptureViewModel ViewModel { get; private set; }
 
         public LayoutParams LayoutParams { get; private set; }

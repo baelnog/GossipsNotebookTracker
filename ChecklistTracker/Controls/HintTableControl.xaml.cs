@@ -8,13 +8,18 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using System;
+using System.ComponentModel;
 using Windows.ApplicationModel.DataTransfer;
 using Windows.UI;
 
 namespace ChecklistTracker.Controls
 {
-    public sealed partial class HintTableControl : UserControl, IDropProvider<HintControl>, IRoutable, IAutoCompletable
+    public sealed partial class HintTableControl : UserControl, IDropProvider<HintControl>, IRoutable, IAutoCompletable, INotifyPropertyChanged
     {
+#pragma warning disable 67
+        public event PropertyChangedEventHandler? PropertyChanged;
+#pragma warning restore 67
+
         private double HintHeight { get; set; }
 
         public int MaxColumns { get; set; }

@@ -30,7 +30,7 @@
                 <DataTemplate x:DataType="viewmodel:ScreenCapture">
                     <RelativePanel>
                         <Image
-                            Source="{x:Bind Screenshot, Mode=OneWay}"
+                            Source="{x:Bind Screenshot, Mode=OneTime}"
                             Width="{x:Bind LayoutParams.Width}"
                             Height="{x:Bind LayoutParams.Height}" />
                     </RelativePanel>

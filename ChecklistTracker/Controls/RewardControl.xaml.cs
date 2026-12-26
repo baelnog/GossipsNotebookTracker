@@ -2,11 +2,16 @@ using ChecklistTracker.Controls.Click;
 using ChecklistTracker.Layout;
 using ChecklistTracker.ViewModel;
 using Microsoft.UI.Xaml.Controls;
+using System.ComponentModel;
 
 namespace ChecklistTracker.Controls
 {
-    public sealed partial class RewardControl : UserControl
+    public sealed partial class RewardControl : UserControl, INotifyPropertyChanged
     {
+#pragma warning disable 67
+        public event PropertyChangedEventHandler? PropertyChanged;
+#pragma warning restore 67
+
         internal LayoutParams Layout { get; private set; }
 
         internal RewardViewModel ViewModel { get; private set; }
