@@ -32,7 +32,10 @@ namespace ChecklistTracker.ViewModel
         {
             Item = item;
             ViewModel = viewModel;
-            ViewModel.Inventory.OnPropertyChanged(Item.logic_name, NotifyItemChanged);
+            if (Item.logic_name != null)
+            {
+                ViewModel.Inventory.OnPropertyChanged(Item.logic_name, NotifyItemChanged);
+            }
             UpdateImageAndCount();
             Contract.Assert(CurrentImage != null);
         }
