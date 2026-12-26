@@ -65,15 +65,15 @@ namespace ChecklistTracker.Config.Settings
             return setting?.ToString() == value;
         }
 
-        public T GetSetting<T>(string key)
+        public T? GetSetting<T>(string key)
         {
-            return (T)SettingsByJsonName.Value[key].Invoke(this);
+            return (T?)SettingsByJsonName.Value[key].Invoke(this);
         }
 
         public bool SettingHas(string key, string value)
         {
             var setting = SettingsByJsonName.Value[key].Invoke(this) as IEnumerable;
-            var type = setting.GetType().GetGenericArguments()[0];
+            var type = setting!.GetType().GetGenericArguments()[0];
             if (type.IsEnum)
             {
                 return setting

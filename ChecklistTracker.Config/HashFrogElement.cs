@@ -2,7 +2,7 @@
 {
     public class HashFrogElement
     {
-        public string id { get; set; }
-        public string name { get; set; }
+        public required string id { get; set; }
+        public required string name { get; set; }
     }
 }

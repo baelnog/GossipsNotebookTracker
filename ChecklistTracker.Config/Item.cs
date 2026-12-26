@@ -6,6 +6,6 @@
         public ItemType type { get; set; } = ItemType.Default;
         public string[] images { get; set; } = { };
         public int? max_count { get; set; }
-        public string logic_name { get; set; }
+        public string? logic_name { get; set; }
     }
 }

@@ -10,7 +10,7 @@ public partial class SeedSettings
     public int WorldCount { get; set; } = 1;
 
     [JsonPropertyName("logic_rules")]
-    public string LogicRules { get; set; }
+    public required string LogicRules { get; set; }
 
     [JsonPropertyName("hints")]
     public string HintRequirement { get; set; } = "none";

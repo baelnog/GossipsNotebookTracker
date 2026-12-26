@@ -2,8 +2,8 @@
 {
     public class LocationData
     {
-        public string Name { get; set; }
-        public string Type { get; set; }
-        public string VanillaItem { get; set; }
+        public required string Name { get; set; }
+        public required string Type { get; set; }
+        public required string VanillaItem { get; set; }
     }
 }
