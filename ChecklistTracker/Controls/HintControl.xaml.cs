@@ -95,7 +95,7 @@ namespace ChecklistTracker.Controls
                 OnScroll = ViewModel.OnScrollCounter,
             });
             CounterBox.Visibility = ViewModel.Counter.HasValue ? Visibility.Visible : Visibility.Collapsed;
-            CounterTextFontSize = TextStyle.FontSize.Value;
+            CounterTextFontSize = TextStyle.FontSize!.Value;
 
             CounterBox.Width = itemLayout.Width;
             CounterBox.Height = itemLayout.Height;

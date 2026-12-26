@@ -28,7 +28,7 @@ namespace ChecklistTracker.ViewModel
                 case MouseButton.Middle:
                     if (QuickFillImages.Any())
                     {
-                        BottomImage = ResourceFinder.FindItem(QuickFillImages.Next(), 1);
+                        BottomImage = ResourceFinder.FindItem(QuickFillImages.Next(), 1)!;
                     }
                     break;
                 case MouseButton.Right:
@@ -45,7 +45,7 @@ namespace ChecklistTracker.ViewModel
             {
                 if (QuickFillImages.Any())
                 {
-                    BottomImage = ResourceFinder.FindItem(QuickFillImages.Next(), 1);
+                    BottomImage = ResourceFinder.FindItem(QuickFillImages.Next(), 1)!;
                     return;
                 }
             }
