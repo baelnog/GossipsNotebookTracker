@@ -14,7 +14,7 @@ using Rectangle = System.Drawing.Rectangle;
 
 namespace ChecklistTracker.ViewModel
 {
-    public class ScreenCaptureViewModel: INotifyPropertyChanged
+    public partial class ScreenCaptureViewModel: INotifyPropertyChanged
     {
 #pragma warning disable 67
         public event PropertyChangedEventHandler? PropertyChanged;
@@ -27,10 +27,10 @@ namespace ChecklistTracker.ViewModel
 
         private Rectangle ClipRegion;
 
-        private ScreenCaptureManager ScreenCaptureManager;
-        private DispatcherQueue Dispatcher;
+        private readonly ScreenCaptureManager ScreenCaptureManager;
+        private readonly DispatcherQueue Dispatcher;
 
-        private TrackerConfig Config;
+        private readonly TrackerConfig Config;
 
         internal ScreenCaptureViewModel(ScreenCaptureManager screenCaptureManager, Rectangle clipRegion, LayoutParams layout, TrackerConfig config, TaskPoolGlobalHook globalHooks, DispatcherQueue dispatchQueue)
         {
@@ -40,7 +40,7 @@ namespace ChecklistTracker.ViewModel
             ClipRegion = clipRegion;
             Dispatcher = dispatchQueue;
 
-            _Screenshots = new ObservableCollection<ScreenCapture>();
+            _Screenshots = [];
             Screenshots = new AdvancedCollectionView(_Screenshots);
             Screenshots.SortDescriptions.Add(new SortDescription("Index", SortDirection.Descending));
 

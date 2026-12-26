@@ -6,7 +6,7 @@ using Microsoft.UI.Xaml.Media;
 
 namespace ChecklistTracker.ViewModel
 {
-    internal class SongViewModel : ItemViewModel, IDropProvider<ImageSource>
+    internal partial class SongViewModel : ItemViewModel, IDropProvider<ImageSource>
     {
         public ImageSource BottomImage { get; set; }
 

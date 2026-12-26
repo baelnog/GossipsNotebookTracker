@@ -17,7 +17,7 @@ namespace ChecklistTracker.Config;
 
 public partial class TrackerConfig : INotifyPropertyChanged
 {
-    public static string ProgramDir = new FileInfo(Environment.ProcessPath!).Directory?.FullName ?? "wtf";
+    public static readonly string ProgramDir = new FileInfo(Environment.ProcessPath!).Directory?.FullName ?? "wtf";
 
 #pragma warning disable 67
     public event PropertyChangedEventHandler? PropertyChanged;
@@ -25,12 +25,12 @@ public partial class TrackerConfig : INotifyPropertyChanged
 
     public UserConfig UserConfig { get; private set; }
     public ItemTable ItemTable { get; private set; }
-    public IDictionary<string, ISet<string>> HintRegions { get; private set; }
-    public IDictionary<string, string> HintRegionShortNames { get; private set; }
-    public IDictionary<string, LocationData> LocationTable { get; private set; }
-    public IList<string> Dungeons { get; private set; }
+    public Dictionary<string, HashSet<string>> HintRegions { get; private set; }
+    public Dictionary<string, string> HintRegionShortNames { get; private set; }
+    public Dictionary<string, LocationData> LocationTable { get; private set; }
+    public List<string> Dungeons { get; private set; }
 
-    public IDictionary<string, int> DefaultInventory { get; private set; }
+    public Dictionary<string, int> DefaultInventory { get; private set; }
 
     public SeedSettings RandomizerSettings { get; private set; }
 
@@ -51,11 +51,11 @@ public partial class TrackerConfig : INotifyPropertyChanged
         UserConfig userConfig,
         SeedSettings randomizerSettings,
         ItemTable itemTable,
-        IDictionary<string, ISet<string>> hintRegions,
-        IDictionary<string, string> hintRegionShortNames,
-        IDictionary<string, LocationData> locationTable,
-        IList<string> dungeons,
-        IDictionary<string, int> defaultInventory
+        Dictionary<string, HashSet<string>> hintRegions,
+        Dictionary<string, string> hintRegionShortNames,
+        Dictionary<string, LocationData> locationTable,
+        List<string> dungeons,
+        Dictionary<string, int> defaultInventory
     )
     {
         UserConfig = userConfig;
@@ -129,7 +129,7 @@ public partial class TrackerConfig : INotifyPropertyChanged
             if (settings.ShuffleInteriorEntrances.HasFlag(ShuffleEntranceType.Special) ||
                 settings.ShuffleOverworldEntrances ||
                 settings.ShuffleWarpSongs ||
-                settings.ShuffleSpawnLocations.Any())
+                settings.ShuffleSpawnLocations.Count != 0)
             {
                 settings.KokiriForest = OpenForestType.ClosedDeku;
             }
@@ -142,8 +142,8 @@ public partial class TrackerConfig : INotifyPropertyChanged
 
         if (settings.DungeonShortcutsChoice == ChoiceType.All)
         {
-            settings.DungeonShortcuts = new HashSet<DungeonChoiceType>()
-            {
+            settings.DungeonShortcuts =
+            [
                 DungeonChoiceType.DekuTree,
                 DungeonChoiceType.DodongosCavern,
                 DungeonChoiceType.JabuJabusBelly,
@@ -152,13 +152,13 @@ public partial class TrackerConfig : INotifyPropertyChanged
                 DungeonChoiceType.WaterTemple,
                 DungeonChoiceType.ShadowTemple,
                 DungeonChoiceType.SpiritTemple,
-            };
+            ];
         }
 
         if (settings.KeyRingsChoice == ChoiceType.All)
         {
-            settings.KeyRings = new HashSet<DungeonChoiceType>()
-            {
+            settings.KeyRings =
+            [
                 DungeonChoiceType.ThievesHideout,
                 DungeonChoiceType.ForestTemple,
                 DungeonChoiceType.FireTemple,
@@ -168,13 +168,13 @@ public partial class TrackerConfig : INotifyPropertyChanged
                 DungeonChoiceType.BottomOfTheWell,
                 DungeonChoiceType.GerudoTrainingGround,
                 DungeonChoiceType.GanonsCastle,
-            };
+            ];
         }
 
         if (settings.DungeonMode == MQDungeonModeType.MasterQuest)
         {
-            settings.MQDungeons = new HashSet<DungeonChoiceType>()
-            {
+            settings.MQDungeons =
+            [
                 DungeonChoiceType.DekuTree,
                 DungeonChoiceType.DodongosCavern,
                 DungeonChoiceType.JabuJabusBelly,
@@ -187,12 +187,12 @@ public partial class TrackerConfig : INotifyPropertyChanged
                 DungeonChoiceType.BottomOfTheWell,
                 DungeonChoiceType.IceCavern,
                 DungeonChoiceType.GerudoTrainingGround,
-            };
+            ];
         }
 
         if (settings.DungeonShortcutsChoice == ChoiceType.Random)
         {
-            settings.DungeonShortcuts = new HashSet<DungeonChoiceType>();
+            settings.DungeonShortcuts = [];
         }
 
         return settings;
@@ -205,27 +205,27 @@ public partial class TrackerConfig : INotifyPropertyChanged
             .ConfigureAwait(false);
     }
 
-    private static async Task<IDictionary<string, ISet<string>>> LoadHintRegions()
+    private static async Task<Dictionary<string, HashSet<string>>> LoadHintRegions()
     {
-        return await ParseJson<IDictionary<string, ISet<string>>>($"{ProgramDir}/config/ootr/hint-regions.json").ConfigureAwait(false);
+        return await ParseJson<Dictionary<string, HashSet<string>>>($"{ProgramDir}/config/ootr/hint-regions.json").ConfigureAwait(false);
     }
 
-    private static async Task<IDictionary<string, string>> LoadHintRegionShortNames()
+    private static async Task<Dictionary<string, string>> LoadHintRegionShortNames()
     {
-        return await ParseJson<IDictionary<string, string>>($"{ProgramDir}/config/ootr/hint-regions-short-names.json").ConfigureAwait(false);
+        return await ParseJson<Dictionary<string, string>>($"{ProgramDir}/config/ootr/hint-regions-short-names.json").ConfigureAwait(false);
     }
 
-    private static async Task<IList<string>> LoadDungeons()
+    private static async Task<List<string>> LoadDungeons()
     {
-        return await ParseJson<IList<string>>($"{ProgramDir}/config/ootr/dungeons.json").ConfigureAwait(false);
+        return await ParseJson<List<string>>($"{ProgramDir}/config/ootr/dungeons.json").ConfigureAwait(false);
     }
 
-    private static async Task<IDictionary<string, int>> LoadDefaultInventory()
+    private static async Task<Dictionary<string, int>> LoadDefaultInventory()
     {
-        return await ParseJson<IDictionary<string, int>>($"{ProgramDir}/config/ootr/default-items.json").ConfigureAwait(false);
+        return await ParseJson<Dictionary<string, int>>($"{ProgramDir}/config/ootr/default-items.json").ConfigureAwait(false);
     }
 
-    private static async Task<IDictionary<string, LocationData>> LoadLocationTable()
+    private static async Task<Dictionary<string, LocationData>> LoadLocationTable()
     {
         var locationTable = await ParseJson<IDictionary<string, IList<string>>>($"{ProgramDir}/config/ootr/location-table.json").ConfigureAwait(false);
         return locationTable.ToDictionary(
@@ -258,12 +258,6 @@ public partial class TrackerConfig : INotifyPropertyChanged
             }
         }
         using Stream stream = File.Open(file, FileMode.Open, FileAccess.Read);
-
-        if (stream == null)
-        {
-            throw new IOException($"Failed to load {file}");
-        }
-
         var result = await JsonSerializer.DeserializeAsync<T>(stream, JsonSerializerOptions).ConfigureAwait(false);
 
         return result != null ? result : throw new IOException($"Failed to parse {file}");

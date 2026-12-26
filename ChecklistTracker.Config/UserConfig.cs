@@ -19,8 +19,8 @@ namespace ChecklistTracker.Config
         public string LayoutPath { get; set; } = "layouts\\season10.json";
 
         [JsonPropertyName("layouts")]
-        public List<string> LayoutHistory { get; set; } = new List<string>
-        {
+        public List<string> LayoutHistory { get; set; } =
+        [
             "layouts\\season10.json",
             "layouts\\season9.json",
             "layouts\\season9-screenshots.json",
@@ -29,16 +29,16 @@ namespace ChecklistTracker.Config
             "layouts\\season7-interiors.json",
             "layouts\\screenshots.json",
             "layouts\\screenshots-doors.json",
-        };
+        ];
 
         [JsonPropertyName("settings")]
         public string SettingsPath { get; set; } = "settings\\season7-base.json";
 
         [JsonPropertyName("settingsPresets")]
-        public List<string> SettingsPresets { get; set; } = new List<string>()
-        {
+        public List<string> SettingsPresets { get; set; } =
+        [
             "settings\\season7-base.json"
-        };
+        ];
 
         [JsonInclude]
         public bool ShowLocationTracker { get; set; } = false;
@@ -47,11 +47,11 @@ namespace ChecklistTracker.Config
         public bool ScreenshotHotKeysEnabled { get; set; } = true;
 
         [JsonPropertyName("screenshotKeys")]
-        public ISet<KeyCode> ScreenshotKeys { get; set; } = new HashSet<KeyCode>()
-        {
+        public HashSet<KeyCode> ScreenshotKeys { get; set; } =
+        [
             KeyCode.VcLeftControl,
             KeyCode.VcRightControl,
-        };
+        ];
 
         public event PropertyChangedEventHandler? PropertyChanged;
 
@@ -63,15 +63,9 @@ namespace ChecklistTracker.Config
             {
                 layoutPath = Path.GetRelativePath(trackerDir.FullName, layoutFile.FullName);
             }
-            if (!LayoutHistory.Contains(layoutPath))
-            {
-                LayoutHistory.Add(layoutPath);
-            }
-            else
-            {
-                LayoutHistory.Remove(layoutPath);
-                LayoutHistory.Insert(0, layoutPath);
-            }
+
+            LayoutHistory.Remove(layoutPath);
+            LayoutHistory.Insert(0, layoutPath);
 
             LayoutPath = layoutPath;
         }

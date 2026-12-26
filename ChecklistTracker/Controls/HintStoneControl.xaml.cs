@@ -40,11 +40,13 @@ namespace ChecklistTracker.Controls
         {
             Contract.Assert(ViewModel != null);
 
-            var callbacks = new ClickCallbacks();
-            callbacks.OnClick = ViewModel.OnClick;
-            callbacks.OnScroll = ViewModel.OnScroll;
-            callbacks.DragImageProvider = ViewModel;
-            callbacks.DropImageProvider = ViewModel;
+            var callbacks = new ClickCallbacks
+            {
+                OnClick = ViewModel.OnClick,
+                OnScroll = ViewModel.OnScroll,
+                DragImageProvider = ViewModel,
+                DropImageProvider = ViewModel
+            };
 
             this.ConfigureClickHandler(callbacks);
         }

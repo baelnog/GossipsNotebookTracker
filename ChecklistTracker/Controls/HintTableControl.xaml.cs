@@ -28,14 +28,14 @@ namespace ChecklistTracker.Controls
 
         public ScrollingScrollMode HintScrollMode { get; set; }
 
-        private int MaxHints;
+        private readonly int MaxHints;
 
-        private int TotalWidth;
-        private int LeftItems;
-        private int RightItems;
-        private int ItemWidth;
-        private int ItemHeight;
-        private bool ShowCounter;
+        private readonly int TotalWidth;
+        private readonly int LeftItems;
+        private readonly int RightItems;
+        private readonly int ItemWidth;
+        private readonly int ItemHeight;
+        private readonly bool ShowCounter;
 
         private ITextStyle TextParams { get; set; }
 
@@ -44,7 +44,7 @@ namespace ChecklistTracker.Controls
         public Brush TextColor { get; set; }
         private Color TextColorRaw;
 
-        private HintControl Entry;
+        private readonly HintControl Entry;
 
         private string LeftIconSet { get; set; }
         private IDictionary<string, string>? LeftShortcuts { get; set; }
@@ -69,7 +69,6 @@ namespace ChecklistTracker.Controls
             string[]? labelsFilter,
             bool allowOverflow = false,
             string placeholderText = "",
-            string? shortcut = null,
             ShortcutRouter? routedShortcuts = null)
         {
             InitializeComponent();
@@ -118,14 +117,17 @@ namespace ChecklistTracker.Controls
                     itemLayout: new LayoutParams(itemWidth, itemHeight, new Thickness(0)),
                     padding: Padding,
                     textStyle: textParams,
-                    placeholderText: placeholderText);
-
-            Entry.Padding = new Thickness(0);
+                    placeholderText: placeholderText)
+            {
+                Padding = new Thickness(0)
+            };
 
             Entry.GetEntryBox().QuerySubmitted += OnEnterLocation;
 
-            var clickCallbacks = new ClickCallbacks();
-            clickCallbacks.DropHintControlProvider = this;
+            var clickCallbacks = new ClickCallbacks
+            {
+                DropHintControlProvider = this
+            };
             //clickCallbacks.OnDropHintControlCompleted = OnDropHint;
             this.ConfigureClickHandler(clickCallbacks);
 
@@ -199,15 +201,14 @@ namespace ChecklistTracker.Controls
                 rightIconSet: RightIconSet,
                 text: text
             );
-            if (LeftShortcuts != null && text.Contains(" "))
+            if (LeftShortcuts != null && text.Contains(' '))
             {
                 var key = text.Split(" ")[0].Trim();
-                if (LeftShortcuts.ContainsKey(key))
+                if (LeftShortcuts.TryGetValue(key, out string? leftItem))
                 {
-                    var leftItem = LeftShortcuts[key];
                     vm.LeftStones.First().CurrentImage = ResourceFinder.FindItem(leftItem, 1)!;
 
-                    vm.Text = text.Substring(text.IndexOf(" ") + 1);
+                    vm.Text = text[(text.IndexOf(' ') + 1)..];
                 }
             }
             var hintControl = new HintControl(
@@ -224,12 +225,14 @@ namespace ChecklistTracker.Controls
             hintControl.Padding = new Thickness(0);
             hintControl.Width = TotalWidth;
 
-            var callbacks = new ClickCallbacks();
-            callbacks.OnClick = (s, e) => OnClick(hintControl, e);
-            callbacks.DragHintControlProvider = new HintControlDragProvider
+            var callbacks = new ClickCallbacks
             {
-                Control = hintControl,
-                OnRemove = RemoveHintControl
+                OnClick = (s, e) => OnClick(hintControl, e),
+                DragHintControlProvider = new HintControlDragProvider
+                {
+                    Control = hintControl,
+                    OnRemove = RemoveHintControl
+                }
             };
 
             hintControl.ConfigureClickHandler(callbacks);

@@ -18,29 +18,14 @@ namespace ChecklistTracker
     class ResourceFinder
     {
 
-        private static Lazy<string> ProgramDir = new Lazy<string>(() => TrackerConfig.ProgramDir);
+        private readonly static Lazy<string> ProgramDir = new(() => TrackerConfig.ProgramDir);
 
-        private static Lazy<ItemTable> Config = new Lazy<ItemTable>(() =>
+        private readonly static Lazy<ItemTable> Config = new(() =>
         {
             return TrackerConfig.Init().Result.ItemTable;
         });
 
-        private static ConcurrentDictionary<string, BitmapImage> imageCache = new ConcurrentDictionary<string, BitmapImage>();
-
-        private static Lazy<Dictionary<string, string>> itemLookupByElementId = new Lazy<Dictionary<string, string>>(() =>
-        {
-            using Stream stream = File.Open($"{ProgramDir.Value}/config/ootr/hashfrog-elements.json", FileMode.Open, FileAccess.Read);
-            var elements = JsonSerializer.Deserialize<IEnumerable<HashFrogElement>>(stream, new JsonSerializerOptions
-            {
-                AllowTrailingCommas = true,
-                ReadCommentHandling = JsonCommentHandling.Skip,
-                PropertyNameCaseInsensitive = true,
-                Converters = {
-                        new JsonStringEnumConverter(JsonNamingPolicy.CamelCase),
-                }
-            });
-            return elements!.ToDictionary((element) => element.id, (element) => element.name);
-        });
+        private static readonly ConcurrentDictionary<string, BitmapImage> imageCache = new();
 
         public static IEnumerable<Item> GetItems()
         {

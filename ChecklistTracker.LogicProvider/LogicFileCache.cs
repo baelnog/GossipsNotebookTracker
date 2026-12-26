@@ -15,15 +15,15 @@ namespace ChecklistTracker.LogicProvider
     public class LogicFileCache
     {
 
-        private static Lazy<string> ProgramDir = new Lazy<string>(() => TrackerConfig.ProgramDir);
-        private static Lazy<DirectoryInfo> CachedRoot = new Lazy<DirectoryInfo>(() =>
+        private static readonly Lazy<string> ProgramDir = new(() => TrackerConfig.ProgramDir);
+        private static readonly Lazy<DirectoryInfo> CachedRoot = new(() =>
         {
             return new DirectoryInfo(Path.Combine(ProgramDir.Value, "logic_cache"));
         });
 
         public static async Task<DirectoryInfo> GetCachedLogicFilesForTagAsync(string tag)
         {
-            DirectoryInfo logicCache = new DirectoryInfo(Path.Combine(CachedRoot.Value.FullName, tag));
+            DirectoryInfo logicCache = new(Path.Combine(CachedRoot.Value.FullName, tag));
             if (logicCache.Exists)
             {
                 var hash = await HashDirectoryAsync(logicCache).ConfigureAwait(false);
@@ -89,11 +89,9 @@ namespace ChecklistTracker.LogicProvider
 
         static async Task DownloadLogicFilesToDirectoryAsync(string commit, DirectoryInfo cacheDirectory)
         {
-            using var wc = new HttpClient();
-
             var baseUri = $"https://raw.githubusercontent.com/OoTRandomizer/OoT-Randomizer/{commit}/data";
-            string[] files = new string[]
-            {
+            string[] files =
+            [
                 "LogicHelpers.json",
                 "World/Bosses.json",
                 "World/Overworld.json",
@@ -121,17 +119,17 @@ namespace ChecklistTracker.LogicProvider
                 "World/Ice Cavern MQ.json",
                 "World/Gerudo Training Ground.json",
                 "World/Gerudo Training Ground MQ.json",
-            };
+            ];
 
             var gets = files
-                .Select(async file => await DownloadFileAsync(wc, baseUri, file, cacheDirectory).ConfigureAwait(false))
+                .Select(async file => await DownloadFileAsync(baseUri, file, cacheDirectory).ConfigureAwait(false))
                 .ToArray();
             await Task.WhenAll(gets).ConfigureAwait(false);
 
             await WriteStamp(cacheDirectory).ConfigureAwait(false);
         }
 
-        private static async Task DownloadFileAsync(HttpClient client, string baseUri, string file, DirectoryInfo destination)
+        private static async Task DownloadFileAsync(string baseUri, string file, DirectoryInfo destination)
         {
             try
             {
@@ -153,8 +151,10 @@ namespace ChecklistTracker.LogicProvider
         {
             var hashAsync = await HashDirectoryAsync(destination).ConfigureAwait(false);
 
-            var json = new JsonObject();
-            json["hash"] = hashAsync;
+            var json = new JsonObject
+            {
+                ["hash"] = hashAsync
+            };
 
             await File.WriteAllTextAsync(Path.Combine(destination.FullName, "stamp.json"), json.ToJsonString()).ConfigureAwait(false);
         }

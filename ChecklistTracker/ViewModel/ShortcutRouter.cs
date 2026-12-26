@@ -4,19 +4,13 @@ using System.Text;
 
 namespace ChecklistTracker.ViewModel
 {
-    internal class ShortcutRouter
+    internal class ShortcutRouter(string[] supportedShortcuts, Dictionary<string, IRoutable> routes)
     {
 
-        private readonly ISet<string> SupportedShortcuts;
-        private readonly IDictionary<string, IRoutable> Routes;
+        private readonly HashSet<string> SupportedShortcuts = [.. supportedShortcuts];
+        private readonly Dictionary<string, IRoutable> Routes = routes;
 
-        public ShortcutRouter(string[] supportedShortcuts, IDictionary<string, IRoutable> routes)
-        {
-            SupportedShortcuts = new HashSet<string>(supportedShortcuts);
-            Routes = routes;
-        }
-
-        public static ShortcutRouter? Create(string[]? supportedShortcuts, IDictionary<string, IRoutable> routes)
+        public static ShortcutRouter? Create(string[]? supportedShortcuts, Dictionary<string, IRoutable> routes)
         {
             if (supportedShortcuts == null)
             {
@@ -27,9 +21,9 @@ namespace ChecklistTracker.ViewModel
 
         public IRoutable? GetRoute(string text)
         {
-            if (SupportedShortcuts.Contains(text) && Routes.ContainsKey(text))
+            if (SupportedShortcuts.Contains(text) && Routes.TryGetValue(text, out IRoutable? route))
             {
-                return Routes[text];
+                return route;
             }
             return null;
         }

@@ -6,6 +6,7 @@ using ChecklistTracker.ViewModel;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
 using SharpHook;
+using System.Diagnostics.CodeAnalysis;
 using System.Diagnostics.Contracts;
 using System.Reflection;
 
@@ -19,11 +20,13 @@ namespace ChecklistTracker
     /// </summary>
     public partial class App : Application
     {
-        private static Lazy<string> ProgramDir = new Lazy<string>(() => TrackerConfig.ProgramDir);
+        private readonly List<MainWindow> SecondaryWindows = [];
 
-        private List<MainWindow> SecondaryWindows = [];
+        private readonly Lazy<TrackerConfig> Config;
 
-        private ScreenCaptureManager? ScreenCaptureManager;
+        private readonly Lazy<ScreenCaptureManager> ScreenCaptureManager;
+
+        [DisallowNull]
         public static TaskPoolGlobalHook? GlobalHooks;
 
         private MainWindow? MainWindow;
@@ -36,6 +39,9 @@ namespace ChecklistTracker
         {
             this.InitializeComponent();
             this.UnhandledException += App_UnhandledException;
+
+            Config = new Lazy<TrackerConfig>(() => TrackerConfig.Init().Result);
+            ScreenCaptureManager = new Lazy<ScreenCaptureManager>(() => new ScreenCaptureManager(Config.Value.UserConfig));
         }
 
         /// <summary>
@@ -48,7 +54,6 @@ namespace ChecklistTracker
             GlobalHooks.RunAsync();
 
             var config = TrackerConfig.Init().Result;
-            ScreenCaptureManager = new ScreenCaptureManager(config.UserConfig);
 
             var logicEngine = config.UserConfig.ShowLocationTracker ? new LogicEngine(config, "v8.0") : null;
 
@@ -59,7 +64,7 @@ namespace ChecklistTracker
                 inventory,
                 logicEngine);
 
-            MainWindow = new MainWindow(config, ScreenCaptureManager);
+            MainWindow = new MainWindow(config, ScreenCaptureManager.Value);
             MainWindow.Activate();
             MainWindow.AppWindow.Closing += (o, e) => GlobalHooks?.Stop();
 
@@ -87,7 +92,7 @@ namespace ChecklistTracker
 
             foreach (var item in layout.Windows.Skip(1))
             {
-                var otherWindow = new MainWindow(CheckListViewModel.GlobalInstance.Config, ScreenCaptureManager);
+                var otherWindow = new MainWindow(CheckListViewModel.GlobalInstance.Config, ScreenCaptureManager.Value);
                 otherWindow.LayoutDesign(item, layout.Style);
                 otherWindow.Activate();
                 SecondaryWindows.Add(otherWindow);

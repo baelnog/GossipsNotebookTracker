@@ -32,8 +32,10 @@ namespace ChecklistTracker.Controls
             Layout = layout;
             TextStyle = textStyle;
 
-            var callbacks = new ClickCallbacks();
-            callbacks.OnClick = ViewModel.OnClick;
+            var callbacks = new ClickCallbacks
+            {
+                OnClick = ViewModel.OnClick
+            };
             callbacks.OnScroll += ViewModel.OnScroll;
             callbacks.DragImageProvider = ViewModel;
 

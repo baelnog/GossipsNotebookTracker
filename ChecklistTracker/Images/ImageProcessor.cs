@@ -53,7 +53,7 @@ public static class ImageProcessor
         var newImage = new SKBitmap(image.Info);
         using var canvas = new SKCanvas(newImage);
         canvas.Clear(SKColors.White);
-        using SKPaint paint = new SKPaint();
+        using SKPaint paint = new();
         paint.ColorFilter = SKColorFilter.CreateHighContrast(grayscale: false,
             contrast: scale,
             invertStyle: SKHighContrastConfigInvertStyle.NoInvert);

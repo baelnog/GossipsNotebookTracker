@@ -17,7 +17,7 @@ namespace ChecklistTracker.LogicProvider
     {
         private const string SyntheticTag = "Synthetic_";
 
-        private string Synthetic(string item)
+        private static string Synthetic(string item)
         {
             return SyntheticTag + item;
         }
@@ -48,12 +48,12 @@ namespace ChecklistTracker.LogicProvider
             RegionHasShortcuts = Cache.Memoize<string, Accessibility>("RegionHasShortcuts", _RegionHasShortcuts);
             HasAllNotesForSong = Cache.Memoize<string, Accessibility>("HasAllNotesForSong", _HasAllNotesForSong);
         }
-        private Stack<string> VisitingHere = new Stack<string>();
-        private Stack<string> VisitingAge = new Stack<string>();
+        private readonly Stack<string> VisitingHere = new();
+        private readonly Stack<string> VisitingAge = new();
 
-        private class StackScope : IDisposable
+        private partial class StackScope : IDisposable
         {
-            private Stack<string> AgeStack;
+            private readonly Stack<string> AgeStack;
             public StackScope(Stack<string> ageStack, string age) { AgeStack = ageStack; AgeStack.Push(age); }
             public void Dispose() { AgeStack.Pop(); }
         }
@@ -180,7 +180,7 @@ namespace ChecklistTracker.LogicProvider
             }
 
             var unquotedName = name;
-            if (name.Contains("'"))
+            if (name.Contains('\''))
             {
                 unquotedName = name.Replace("'", "").Replace(" ", "_");
             }
@@ -189,9 +189,9 @@ namespace ChecklistTracker.LogicProvider
                 return EvalCountCheck(unquotedName, "1");
             }
 
-            if (RenamedAttributes.ContainsKey(name))
+            if (RenamedAttributes.TryGetValue(name, out object? value1))
             {
-                return ((bool)RenamedAttributes[name]).ToAccessibility();
+                return ((bool)value1).ToAccessibility();
             }
 
             if (SeedSettings.ContainsKey(name))
@@ -238,47 +238,33 @@ namespace ChecklistTracker.LogicProvider
         Func<string, Python3Parser.Subscript_Context[], Accessibility> EvalLookup;
         Accessibility _EvalLookup(string name, Python3Parser.Subscript_Context[] args)
         {
-            switch (name)
+            return name switch
             {
-                case "skipped_trials":
-                    return (SeedSettings.TrialsCount == 0 || SeedSettings.TrialsRandomCount).ToAccessibility();
-            }
-
-            throw new NotImplementedException($"Unknown function: {name}");
+                "skipped_trials" => (SeedSettings.TrialsCount == 0 || SeedSettings.TrialsRandomCount).ToAccessibility(),
+                _ => throw new NotImplementedException($"Unknown function: {name}"),
+            };
         }
 
         Func<string, Python3Parser.ArgumentContext[], Accessibility> EvalCall;
         Accessibility _EvalCall(string name, Python3Parser.ArgumentContext[] args)
         {
             var age = VisitingAge.Peek();
-            switch (name)
+            return name switch
             {
-                case "at":
-                    return At(args[0].GetText().Replace("'", ""), args[1], age);
-                case "at_night":
-                    return AtNight(age);
-                case "can_play":
-                    return CanPlay(args[0].GetText(), age);
-                case "can_use":
-                    return CanUse(args[0].GetText(), age);
-                case "has_dungeon_rewards":
-                    return HasDungeonRewards(args[0].GetText());
-                case "has_hearts":
-                    return HasHearts(args[0].GetText());
-                case "has_medallions":
-                    return HasMedallions(args[0].GetText());
-                case "has_projectile":
-                    return HasProjectile(args[0].GetText());
-                case "has_stones":
-                    return HasStones(args[0].GetText());
-                case "here":
-                    return Here(args);
-                case "region_has_shortcuts":
-                    return RegionHasShortcuts(args[0].GetText());
-                case "has_all_notes_for_song":
-                    return HasAllNotesForSong(args[0].GetText());
-            }
-            throw new NotImplementedException($"Unknown function: {name}");
+                "at" => At(args[0].GetText().Replace("'", ""), args[1], age),
+                "at_night" => AtNight(age),
+                "can_play" => CanPlay(args[0].GetText(), age),
+                "can_use" => CanUse(args[0].GetText(), age),
+                "has_dungeon_rewards" => HasDungeonRewards(args[0].GetText()),
+                "has_hearts" => HasHearts(args[0].GetText()),
+                "has_medallions" => HasMedallions(args[0].GetText()),
+                "has_projectile" => HasProjectile(args[0].GetText()),
+                "has_stones" => HasStones(args[0].GetText()),
+                "here" => Here(args),
+                "region_has_shortcuts" => RegionHasShortcuts(args[0].GetText()),
+                "has_all_notes_for_song" => HasAllNotesForSong(args[0].GetText()),
+                _ => throw new NotImplementedException($"Unknown function: {name}"),
+            };
         }
 
         Func<string, string?, Accessibility> EvalRuleAlias;
@@ -299,7 +285,7 @@ namespace ChecklistTracker.LogicProvider
             {
                 return EvalEvent(escaped);
             }
-            if (!Locations.ActiveEvents.ContainsKey(name))
+            if (!Locations.ActiveEvents.TryGetValue(name, out LocationsData.RuleData value1))
             {
                 return false.ToAccessibility();
             }
@@ -332,7 +318,7 @@ namespace ChecklistTracker.LogicProvider
                 );
             }
 
-            return Locations.ActiveEvents[name].AccessRules.Or(EvalAccessRuleAnyAge);
+            return value1.AccessRules.Or(EvalAccessRuleAnyAge);
         }
 
         Accessibility AtNight(string age)
@@ -455,12 +441,12 @@ namespace ChecklistTracker.LogicProvider
             return hasOcarina & HasItem(songName) & HasAllNotesForSong(songName);
         }
 
-        private static ISet<string> CHILD_ITEMS = new HashSet<string>()
-        {
+        private static readonly HashSet<string> CHILD_ITEMS =
+        [
             "Slingshot", "Boomerang", "Kokiri_Sword", "Sticks", "Deku_Shield"
-        };
-        private static ISet<string> ADULT_ITEMS = new HashSet<string>()
-        {
+        ];
+        private static readonly HashSet<string> ADULT_ITEMS =
+        [
             "Bow",
             "Megaton_Hammer",
             "Iron_Boots",
@@ -472,15 +458,15 @@ namespace ChecklistTracker.LogicProvider
             "Goron_Tunic",
             "Zora_Tunic",
             "Mirror_Shield",
-        };
-        private static ISet<string> MAGIC_ITEMS = new HashSet<string>()
-        {
+        ];
+        private static readonly HashSet<string> MAGIC_ITEMS =
+        [
             "Dins_Fire", "Farores_Wind", "Nayrus_Love", "Lens_of_Truth"
-        };
-        private static ISet<string> MAGIC_ARROWS = new HashSet<string>()
-        {
+        ];
+        private static readonly HashSet<string> MAGIC_ARROWS =
+        [
             "Fire_Arrows", "Light_Arrows", "Ice_Arrows"
-        };
+        ];
 
         Func<string, string?, Accessibility> CanUse;
         Accessibility _CanUse(string itemName, string? age)
@@ -705,7 +691,7 @@ namespace ChecklistTracker.LogicProvider
 
         private Accessibility HasItemCountRaw(string itemName, int count)
         {
-            if (Items.ContainsKey(itemName) && Items[itemName] >= count)
+            if (Items.TryGetValue(itemName, out int value1) && value1 >= count)
             {
                 return Accessibility.All;
             }
@@ -716,15 +702,15 @@ namespace ChecklistTracker.LogicProvider
             return Accessibility.None;
         }
 
-        private static ISet<string> MEDALLIONS = new HashSet<string>
-        {
+        private static readonly HashSet<string> MEDALLIONS =
+        [
             "Light_Medallion",
             "Forest_Medallion",
             "Fire_Medallion",
             "Water_Medallion",
             "Shadow_Medallion",
             "Spirit_Medallion",
-        };
+        ];
         Func<string, Accessibility> HasMedallions;
         Accessibility _HasMedallions(string conditionSetting)
         {
@@ -738,12 +724,12 @@ namespace ChecklistTracker.LogicProvider
             return MEDALLIONS.MostAccessible(r => HasItem(r), requiredCount);
         }
 
-        private static ISet<string> STONES = new HashSet<string>
-        {
+        private static readonly HashSet<string> STONES =
+        [
             "Kokiri_Emerald",
             "Goron_Ruby",
             "Zora_Sapphire",
-        };
+        ];
         Func<string, Accessibility> HasStones;
         Accessibility _HasStones(string conditionSetting)
         {
@@ -790,26 +776,14 @@ namespace ChecklistTracker.LogicProvider
         {
             var canChildProjectile = HasItem("Slingshot") | HasItem("Boomerang");
             var canAdultProjectile = HasItem("Bow") | HasItem("Progressive_Hookshot");
-
-            Accessibility hasProjectile;
-            switch (forAge)
+            var hasProjectile = forAge switch
             {
-                case "child":
-                    hasProjectile = canChildProjectile;
-                    break;
-                case "adult":
-                    hasProjectile = canAdultProjectile;
-                    break;
-                case "both":
-                    hasProjectile = canChildProjectile & canAdultProjectile;
-                    break;
-                case "either":
-                    hasProjectile = canChildProjectile | canAdultProjectile;
-                    break;
-                default:
-                    throw new NotImplementedException($"has_projectile({forAge})");
-            }
-
+                "child" => canChildProjectile,
+                "adult" => canAdultProjectile,
+                "both" => canChildProjectile & canAdultProjectile,
+                "either" => canChildProjectile | canAdultProjectile,
+                _ => throw new NotImplementedException($"has_projectile({forAge})"),
+            };
             return hasProjectile |
                     EvalRuleAlias("has_explosives", "child") |
                     EvalRuleAlias("has_explosives", "adult");

@@ -1,17 +1,11 @@
 ﻿namespace ChecklistTracker.CoreUtils
 {
-    public class CircularQueue<T> where T : notnull
+    public class CircularQueue<T>(IEnumerable<T> data) where T : notnull
     {
-        private T[] _queue;
-        private int _index;
+        private readonly T[] _queue = [.. data];
+        private int _index = 0;
 
-        public CircularQueue(IEnumerable<T> data)
-        {
-            _queue = data.ToArray();
-            _index = 0;
-        }
-
-        public bool Any() => _queue.Any();
+        public bool Any() => _queue.Length != 0;
 
         public T Next()
         {

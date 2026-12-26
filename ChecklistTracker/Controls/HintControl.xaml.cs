@@ -50,8 +50,8 @@ namespace ChecklistTracker.Controls
             InitializeComponent();
             ViewModel = viewModel;
 
-            LeftStones = new List<HintStoneControl>();
-            RightStones = new List<HintStoneControl>();
+            LeftStones = [];
+            RightStones = [];
             foreach (HintStoneViewModel stone in ViewModel.LeftStones)
             {
                 var control = new HintStoneControl(stone, itemLayout);
@@ -147,7 +147,7 @@ namespace ChecklistTracker.Controls
             if (ViewModel.RoutedShortcuts != null)
             {
                 var route = text.Split(" ").First().Trim();
-                text = text.Substring(route.Length).TrimStart();
+                text = text[route.Length..].TrimStart();
                 return ViewModel.RoutedShortcuts.GetRoute(route);
             }
             return null;
@@ -180,13 +180,13 @@ namespace ChecklistTracker.Controls
                 var key = text.Split(' ').First()?.Trim();
                 if (key != null && ViewModel.LeftShortcuts.ContainsKey(key))
                 {
-                    text = text.Substring(int.Min(key.Length + 1, text.Length - 1));
+                    text = text[int.Min(key.Length + 1, text.Length - 1)..];
                 }
             }
 
             if (BaseLabelSet == null)
             {
-                return new List<object>();
+                return [];
             }
 
             var items = BaseLabelSet
@@ -203,7 +203,7 @@ namespace ChecklistTracker.Controls
                 return label2.Score[1].CompareTo(label1.Score[1]);
             });
 
-            return items.Select(label => label.Label).ToList<object>();
+            return [.. items.Select(label => label.Label)];
         }
 
         void OnQuerySubmitted(AutoSuggestBox sender, AutoSuggestBoxQuerySubmittedEventArgs e)
@@ -245,7 +245,7 @@ namespace ChecklistTracker.Controls
                 if (key != null && ViewModel.LeftShortcuts.ContainsKey(key))
                 {
                     prefix = key + " ";
-                    rawText = rawText.Substring(int.Min(key.Length + 1, rawText.Length - 1));
+                    rawText = rawText[int.Min(key.Length + 1, rawText.Length - 1)..];
                 }
             }
 
@@ -265,16 +265,16 @@ namespace ChecklistTracker.Controls
             var text = sender.Text;
             var origText = text;
             var router = GetRoute(ref text);
-            var prefix = origText.Substring(0, origText.Length - text.Length);
+            var prefix = origText[..^text.Length];
             var selection = args.SelectedItem;
 
             var newText = prefix;
             if (router is IAutoCompletable autoRouter)
             {
-                var afterPrefix = origText.Substring(origText.IndexOf(" ") + 1);
+                var afterPrefix = origText[(origText.IndexOf(' ') + 1)..];
                 newText += autoRouter.GetCompletedText(afterPrefix, selection, null);
             }
-            else if(selection is Config.Label chosenLabel)
+            else if (selection is Config.Label)
             {
                 newText += GetCompletedText(origText, selection, null);
             }

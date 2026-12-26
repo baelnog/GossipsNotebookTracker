@@ -10,7 +10,7 @@ namespace ChecklistTracker.LogicProvider.DataFiles.Settings
     /// </summary>
     public class MemoizationCache
     {
-        private IDictionary<string, IDictionary> Cache = new Dictionary<string, IDictionary>();
+        private readonly Dictionary<string, IDictionary> Cache = [];
 
         public void Clear()
         {

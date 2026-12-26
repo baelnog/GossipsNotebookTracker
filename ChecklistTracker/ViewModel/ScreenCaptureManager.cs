@@ -20,10 +20,10 @@ namespace ChecklistTracker.ViewModel
 
         public ObservableCollection<Display> AvailableDisplays { get; private set; }
 
-        private Dictionary<string, Task<IScreenCapture>> _ScreenCaptures = new ();
-        private ConcurrentDictionary<(IScreenCapture, Rectangle), ICaptureZone> _CaptureZones = new();
+        private readonly Dictionary<string, Task<IScreenCapture>> _ScreenCaptures = [];
+        private readonly ConcurrentDictionary<(IScreenCapture, Rectangle), ICaptureZone> _CaptureZones = new();
 
-        private readonly Lazy<IScreenCaptureService> ScreenCaptureService = new Lazy<IScreenCaptureService>(InitCaptureService);
+        private readonly Lazy<IScreenCaptureService> ScreenCaptureService = new(InitCaptureService);
             
         private readonly UserConfig UserConfig;
 
@@ -48,7 +48,7 @@ namespace ChecklistTracker.ViewModel
             var graphicsCard = graphicsCards.FirstOrDefault();
             // Get the displays from the graphics card(s) you are interested in
             var displays = ScreenCaptureService.Value.GetDisplays(graphicsCard).ToList();
-            AvailableDisplays = new ObservableCollection<Display>(displays);
+            AvailableDisplays = [with(displays)];
 
             string? selectedDisplayId = null;
             foreach (var display in displays)
@@ -63,10 +63,7 @@ namespace ChecklistTracker.ViewModel
                 }
             }
 
-            if (selectedDisplayId == null)
-            {
-                selectedDisplayId = _ScreenCaptures.First().Key;
-            }
+            selectedDisplayId ??= _ScreenCaptures.First().Key;
             SelectedScreenId = selectedDisplayId!;
 
             var selectedDisplay = AvailableDisplays.Where(disp => disp.Id == SelectedScreenId).First();
@@ -98,16 +95,14 @@ namespace ChecklistTracker.ViewModel
             return await Task.Run(() => ScreenCaptureService.Value.GetScreenCapture(display));
         }
 
-        private SoftwareBitmap? DoCaptureZone(ICaptureZone captureZone)
+        private static SoftwareBitmap? DoCaptureZone(ICaptureZone captureZone)
         {
-            using (var frame = captureZone.AcquireFrame())
-            {
-                return frame.CopyImage().ToSoftwareBitmap();
-            }
+            using var frame = captureZone.AcquireFrame();
+            return frame.CopyImage().ToSoftwareBitmap();
 
         }
 
-        private bool DoCaptureScreen(IScreenCapture screen, bool isRetry = false)
+        private static bool DoCaptureScreen(IScreenCapture screen, bool isRetry = false)
         {
             var result = screen.CaptureScreen();
             switch(result)
@@ -116,7 +111,7 @@ namespace ChecklistTracker.ViewModel
                     return true;
                 case CaptureResult.Restarting:
                     Logging.WriteLine($"Didn't capture screenshot with {result}, retrying: {!isRetry}.");
-                    return isRetry ? false : DoCaptureScreen(screen, isRetry: true);
+                    return !isRetry && DoCaptureScreen(screen, isRetry: true);
                 case CaptureResult.Failed:
                 case CaptureResult.Unavailable:
                     Logging.WriteLine($"Didn't capture screenshot with {result}.", screen.LastError!);
@@ -151,7 +146,7 @@ namespace ChecklistTracker.ViewModel
             return bitmap;
         }
 
-        private ICaptureZone RegisterCaptureZone(IScreenCapture screen, Rectangle clipRegion)
+        private static ICaptureZone RegisterCaptureZone(IScreenCapture screen, Rectangle clipRegion)
         {
             var x = (int)(clipRegion.X * screen.Display.Width / 100.0);
             var y = (int)(clipRegion.Y * screen.Display.Height / 100.0);

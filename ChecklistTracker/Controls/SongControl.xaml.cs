@@ -34,17 +34,21 @@ public partial class SongControl : UserControl, INotifyPropertyChanged
 
         BottomImageMargin = new Thickness(0, 0, 0, -0.6 * BottomImageWidth);
 
-        var callbacks = new ClickCallbacks();
-        callbacks.OnClick = ViewModel.OnClick;
-        callbacks.OnScroll = ViewModel.OnScroll;
-        callbacks.DragImageProvider = ViewModel;
-        callbacks.DropImageProvider = ViewModel;
+        var callbacks = new ClickCallbacks
+        {
+            OnClick = ViewModel.OnClick,
+            OnScroll = ViewModel.OnScroll,
+            DragImageProvider = ViewModel,
+            DropImageProvider = ViewModel
+        };
 
         Image.ConfigureClickHandler(callbacks);
 
-        var smallImageCallbacks = new ClickCallbacks();
-        smallImageCallbacks.OnClick = ViewModel.OnSmallClick;
-        smallImageCallbacks.DropImageProvider = ViewModel;
+        var smallImageCallbacks = new ClickCallbacks
+        {
+            OnClick = ViewModel.OnSmallClick,
+            DropImageProvider = ViewModel
+        };
         Image2.ConfigureClickHandler(smallImageCallbacks);
     }
 

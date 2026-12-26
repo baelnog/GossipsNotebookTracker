@@ -78,7 +78,7 @@ public partial class SeedSettings : INotifyPropertyChanged
     [JsonPropertyName("key_rings_choice")]
     public ChoiceType KeyRingsChoice { get; set; } = ChoiceType.Off;
     [JsonPropertyName("key_rings")]
-    public ISet<DungeonChoiceType> KeyRings { get; set; } = new HashSet<DungeonChoiceType>();
+    public HashSet<DungeonChoiceType> KeyRings { get; set; } = [];
     [JsonPropertyName("keyring_give_bk")]
     public bool KeyRingsGiveBK { get; set; }
 
@@ -106,7 +106,7 @@ public partial class SeedSettings : INotifyPropertyChanged
     [JsonPropertyName("dungeon_shortcuts_choice")]
     public ChoiceType DungeonShortcutsChoice { get; set; } = ChoiceType.Off;
     [JsonPropertyName("dungeon_shortcuts")]
-    public ISet<DungeonChoiceType> DungeonShortcuts { get; set; } = new HashSet<DungeonChoiceType>();
+    public HashSet<DungeonChoiceType> DungeonShortcuts { get; set; } = [];
 
     [JsonPropertyName("staring_age")]
     public StartingAgeType StartingAge { get; set; } = StartingAgeType.Child;
@@ -114,14 +114,14 @@ public partial class SeedSettings : INotifyPropertyChanged
     [JsonPropertyName("mq_dungeons_mode")]
     public MQDungeonModeType DungeonMode { get; set; }
     [JsonPropertyName("mq_dungeons_specific")]
-    public ISet<DungeonChoiceType> MQDungeons { get; set; } = new HashSet<DungeonChoiceType>();
+    public HashSet<DungeonChoiceType> MQDungeons { get; set; } = [];
     [JsonPropertyName("mq_dungeons_count")]
     public int MQDungeonsCount { get; set; }
 
     [JsonPropertyName("empty_dungeons_mode")]
     public PrecompletedDungeonChoiceType PrecompletedDungeonChoice { get; set; }
     [JsonPropertyName("empty_dungeons_specific")]
-    public ISet<DungeonChoiceType> PrecompletedDungeons { get; set; } = new HashSet<DungeonChoiceType>();
+    public HashSet<DungeonChoiceType> PrecompletedDungeons { get; set; } = [];
     [JsonPropertyName("empty_dungeons_count")]
     public int PrecompletedDungeonsCount { get; set; }
 
@@ -144,7 +144,7 @@ public partial class SeedSettings : INotifyPropertyChanged
     [JsonPropertyName("warp_songs")]
     public bool ShuffleWarpSongs { get; set; }
     [JsonPropertyName("spawn_positions")]
-    public ISet<string> ShuffleSpawnLocations { get; set; } = new HashSet<string>();
+    public HashSet<string> ShuffleSpawnLocations { get; set; } = [];
 
     [JsonPropertyName("free_bombchu_drops")]
     public bool BombchuBags { get; set; }
@@ -191,24 +191,24 @@ public partial class SeedSettings : INotifyPropertyChanged
     public ShuffleLoachType ShuffleLoach { get; set; } = ShuffleLoachType.Off;
 
     [JsonPropertyName("disabled_locations")]
-    public ISet<string> DisabledLocations { get; set; } = new HashSet<string>();
+    public HashSet<string> DisabledLocations { get; set; } = [];
 
     // Tricks
     [JsonPropertyName("logic_no_night_tokens_without_suns_song")]
     public bool LogicNightSkullsRequireSunsSong { get; set; }
 
     [JsonPropertyName("allowed_tricks")]
-    public ISet<string> EnabledTricks { get; set; } = new HashSet<string>();
+    public HashSet<string> EnabledTricks { get; set; } = [];
 
     [JsonPropertyName("starting_items")]
-    public IDictionary<string, int> StartingItems { get; set; } = new Dictionary<string, int>();
+    public Dictionary<string, int> StartingItems { get; set; } = [];
 
     [JsonPropertyName("starting_equipment")]
-    public ISet<string> StartingEquipment { get; set; } = new HashSet<string>();
+    public HashSet<string> StartingEquipment { get; set; } = [];
     [JsonPropertyName("starting_songs")]
-    public ISet<string> StartingSongs { get; set; } = new HashSet<string>();
+    public HashSet<string> StartingSongs { get; set; } = [];
     [JsonPropertyName("starting_inventory")]
-    public ISet<string> StartingInventory { get; set; } = new HashSet<string>();
+    public HashSet<string> StartingInventory { get; set; } = [];
     [JsonPropertyName("starting_hearts")]
     public int StartingHearts { get; set; }
 
@@ -229,7 +229,7 @@ public partial class SeedSettings : INotifyPropertyChanged
     public string CAMC { get; set; } = "off";
 
     [JsonPropertyName("misc_hints")]
-    public ISet<string> MiscHints { get; set; } = new HashSet<string>();
+    public HashSet<string> MiscHints { get; set; } = [];
 
     [JsonPropertyName("starting_tod")]
     public string StartingTimeOfDay { get; set; } = "default";

@@ -15,7 +15,7 @@ public partial class SeedSettings
     [JsonPropertyName("hints")]
     public string HintRequirement { get; set; } = "none";
     [JsonPropertyName("item_hints")]
-    public ISet<string> ChoiceItemHints { get; set; } = new HashSet<string>();
+    public HashSet<string> ChoiceItemHints { get; set; } = [];
 
     [JsonPropertyName("chicken_count_random")]
     public bool ChickensRandomCount { get; set; }
@@ -89,9 +89,6 @@ public partial class SeedSettings
 
     [JsonPropertyName("ice_trap_appearance")]
     public string IceTrapAppearance { get; set; } = "junk_only";
-
-    [JsonPropertyName("text_shuffle")]
-    public string? _JustDeleteThisSettingTBH { get; set; }
 
     [JsonPropertyName("damage_multiplier")]
     public string DamageMultiplier { get; set; } = "none";

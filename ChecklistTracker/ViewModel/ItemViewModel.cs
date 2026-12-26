@@ -11,9 +11,9 @@ using Windows.ApplicationModel.DataTransfer;
 
 namespace ChecklistTracker.ViewModel
 {
-    public class ItemViewModel : INotifyPropertyChanged, IDragProvider<ImageSource>
+    public partial class ItemViewModel : INotifyPropertyChanged, IDragProvider<ImageSource>
     {
-        public virtual event PropertyChangedEventHandler? PropertyChanged;
+        public event PropertyChangedEventHandler? PropertyChanged;
 
         public Item Item { get; private set; }
 

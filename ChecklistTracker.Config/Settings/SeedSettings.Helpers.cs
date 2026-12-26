@@ -16,18 +16,17 @@ namespace ChecklistTracker.Config.Settings
             return await TrackerConfig.ParseJson<SeedSettings>(jsonFilePath).ConfigureAwait(false);
         }
 
-        private static Lazy<IDictionary<string, Func<SeedSettings, object?>>> SettingsByJsonName = new Lazy<IDictionary<string, Func<SeedSettings, object?>>>(() =>
+        private static readonly Lazy<IDictionary<string, Func<SeedSettings, object?>>> SettingsByJsonName = new(() =>
         {
             var dict = new Dictionary<string, Func<SeedSettings, object?>>();
 
             foreach (var property in typeof(SeedSettings).GetProperties(BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public))
             {
-                var propertyNameAttribute = property.GetCustomAttribute(typeof(JsonPropertyNameAttribute)) as JsonPropertyNameAttribute;
-                if (propertyNameAttribute != null)
+                if (property.GetCustomAttribute<JsonPropertyNameAttribute>() is JsonPropertyNameAttribute propertyNameAttribute)
                 {
                     if (property.PropertyType.IsEnum)
                     {
-                        dict[propertyNameAttribute.Name] = (SeedSettings settings) =>
+                        dict[propertyNameAttribute.Name] = settings =>
                         {
                             var value = property.GetValue(settings) as Enum;
                             return value?.GetEnumMemberName();
@@ -35,7 +34,7 @@ namespace ChecklistTracker.Config.Settings
                     }
                     else
                     {
-                        dict[propertyNameAttribute.Name] = (SeedSettings settings) => property.GetValue(settings);
+                        dict[propertyNameAttribute.Name] = settings => property.GetValue(settings);
                     }
                 }
             }
@@ -43,7 +42,7 @@ namespace ChecklistTracker.Config.Settings
             return dict;
         });
 
-        public bool ContainsKey(string key)
+        public static bool ContainsKey(string key)
         {
             return SettingsByJsonName.Value.ContainsKey(key);
         }
@@ -81,16 +80,6 @@ namespace ChecklistTracker.Config.Settings
                     .Any(eValue => eValue.GetEnumMemberName() == value);
             }
             return ((ISet<string>)setting).Contains(value);
-        }
-
-        private bool CheckSetContains<T>(object set, string value)
-        {
-            if (set is ISet<T> typedSet)
-            {
-                var enumVal = value.ToEnum<T>();
-                return enumVal != null && typedSet.Contains(enumVal);
-            }
-            return false;
         }
     }
 }

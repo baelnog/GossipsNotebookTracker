@@ -27,8 +27,8 @@ namespace ChecklistTracker
     /// </summary>
     public sealed partial class MainWindow : Window
     {
-        private Config.TrackerConfig Config;
-        private ScreenCaptureManager ScreenCaptureManager;
+        private readonly Config.TrackerConfig Config;
+        private readonly ScreenCaptureManager ScreenCaptureManager;
 
         public MainWindow(Config.TrackerConfig config, ScreenCaptureManager screenCaptureManager)
         {
@@ -47,7 +47,7 @@ namespace ChecklistTracker
             this.Layout.Height = height;
 
             ConstrainedSize = (width, height);
-            var setSize = () =>
+            void setSize()
             {
                 var titleBarHeight = 32;
                 if (this.AppWindow.TitleBar.Height != 0)
@@ -58,7 +58,7 @@ namespace ChecklistTracker
 
                 var size = new SizeInt32
                 {
-                    Height = (int)(menuHeight) + (int)((ConstrainedSize.Value.height + titleBarHeight) * this.Layout.XamlRoot.RasterizationScale),
+                    Height = (int)(menuHeight) + (int)((ConstrainedSize.Value.height + titleBarHeight) * this.Layout.XamlRoot!.RasterizationScale),
                     Width = (int)((ConstrainedSize.Value.width + 12) * this.Layout.XamlRoot.RasterizationScale)
                 };
 
@@ -66,7 +66,7 @@ namespace ChecklistTracker
                 {
                     this.AppWindow.Resize(size);
                 }
-            };
+            }
             if (this.Layout.XamlRoot != null)
             {
                 setSize();
@@ -74,12 +74,12 @@ namespace ChecklistTracker
             if (!SetupWindowSizeHanders)
             {
                 SetupWindowSizeHanders = true;
-                RoutedEventHandler handler = (object s, RoutedEventArgs e) =>
+                void handler(object s, RoutedEventArgs e)
                 {
                     setSize();
-                };
+                }
                 this.Layout.Loaded += handler;
-                this.SizeChanged += (object s, Microsoft.UI.Xaml.WindowSizeChangedEventArgs e) => { setSize(); };
+                this.SizeChanged += (s, e) => { setSize(); };
             }
         }
 
@@ -98,7 +98,7 @@ namespace ChecklistTracker
             menusSetup = true;
             Config.UserConfig.OnPropertyChanged(nameof(UserConfig.ShowMenuBar), (s, e) => ShowOrHideMenuBar());
 
-            var PopulateLayoutsMenu = () =>
+            void PopulateLayoutsMenu()
             {
                 foreach (var oldItem in LayoutsMenu.Items.ToList())
                 {
@@ -115,11 +115,11 @@ namespace ChecklistTracker
                     item.Click += (s, e) => { OpenLayout(layoutPath); };
                     this.LayoutsMenu.Items.Add(item);
                 }
-            };
+            }
             PopulateLayoutsMenu();
             Config.UserConfig.OnPropertyChanged(nameof(UserConfig.LayoutHistory), (s, e) => PopulateLayoutsMenu());
 
-            var PopulateSettingsMenu = () =>
+            void PopulateSettingsMenu()
             {
                 foreach (var oldItem in SettingsMenu.Items.ToList())
                 {
@@ -136,7 +136,7 @@ namespace ChecklistTracker
                     item.Click += (s, e) => { LoadSettings(settingsPresetPath); };
                     this.SettingsMenu.Items.Add(item);
                 }
-            };
+            }
             PopulateSettingsMenu();
             Config.UserConfig.OnPropertyChanged(nameof(UserConfig.SettingsPresets), (s, e) => PopulateSettingsMenu());
 
@@ -211,9 +211,11 @@ namespace ChecklistTracker
                 {
                     var columns = compTable.columns;
                     var rows = (int)Math.Ceiling(1.0 * compTable.elements.Count() / columns);
-                    var grid = new VariableSizedWrapGrid();
-                    grid.MaximumRowsOrColumns = columns;
-                    grid.Orientation = Orientation.Horizontal;
+                    var grid = new VariableSizedWrapGrid
+                    {
+                        MaximumRowsOrColumns = columns,
+                        Orientation = Orientation.Horizontal
+                    };
 
                     var paddingObj = compTable.padding.ToThickness();
 
@@ -272,7 +274,7 @@ namespace ChecklistTracker
 
                     if (hintTable.hintType == HintType.Location)
                     {
-                        var locationHintTable = hintTable as ILocationHintTable;
+                        HintTable locationHintTable = hintTable as HintTable;
 
                         var tableControl = new HintTableControl(
                                 hintCount: locationHintTable.hintNumber,
@@ -292,7 +294,6 @@ namespace ChecklistTracker
                                 labelsFilter: locationHintTable.labelsSet,
                                 allowOverflow: locationHintTable.allowScroll,
                                 placeholderText: locationHintTable.placeholderText,
-                                shortcut: locationHintTable.shortcut,
                                 routedShortcuts: ShortcutRouter.Create(locationHintTable.routedShortcuts, shortcutKey));
 
                         if (locationHintTable.shortcut != null)
@@ -304,7 +305,7 @@ namespace ChecklistTracker
                     }
                     else if (hintTable.hintType == HintType.Entrance)
                     {
-                        var entranceHintTable = hintTable as IEntranceTable;
+                        var entranceHintTable = hintTable as HintTable;
 
                         var layoutParams = new LayoutParams(
                             width: entranceHintTable.width,
@@ -340,11 +341,13 @@ namespace ChecklistTracker
                     }
                     else
                     {
-                        var tableControl = new VariableSizedWrapGrid();
-                        tableControl.MaximumRowsOrColumns = hintTable.columns;
-                        tableControl.Orientation = Orientation.Horizontal;
+                        var tableControl = new VariableSizedWrapGrid
+                        {
+                            MaximumRowsOrColumns = hintTable.columns,
+                            Orientation = Orientation.Horizontal
+                        };
 
-                        var sometimesHintTable = hintTable as ISometimesHintTable;
+                        var sometimesHintTable = hintTable;
                         var itemCount = 0;
                         if (hintTable.showIcon)
                         {
@@ -370,8 +373,10 @@ namespace ChecklistTracker
                                 itemLayout: new LayoutParams(sometimesHintTable.itemSize[1], sometimesHintTable.itemSize[0], new Thickness(0)),
                                 padding: paddingObj,
                                 textStyle: textParams,
-                                placeholderText: sometimesHintTable.placeholderText);
-                            hintControl.Width = elementWidth;
+                                placeholderText: sometimesHintTable.placeholderText)
+                            {
+                                Width = elementWidth
+                            };
 
                             hints.Add(hintControl);
 
@@ -438,7 +443,7 @@ namespace ChecklistTracker
 
         private void MenuReloadLayout(object sender, RoutedEventArgs e)
         {
-            ContentDialog reloadDialog = new ContentDialog
+            ContentDialog reloadDialog = new()
             {
                 Title = "Reload tracker?",
                 Content = "Any content will be lost. Reload current layout?",
