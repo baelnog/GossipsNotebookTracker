@@ -3,9 +3,11 @@ using ChecklistTracker.Controls.Click;
 using ChecklistTracker.ViewModel;
 using CommunityToolkit.WinUI.Helpers;
 using Microsoft.UI;
+using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
+using SharpHook.Data;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -45,7 +47,8 @@ namespace ChecklistTracker.Controls
             LayoutParams itemLayout,
             Thickness padding,
             ITextStyle textStyle,
-            string placeholderText = "")
+            string placeholderText = "",
+            HashSet<KeyCode>? focusShortcut = null)
         {
             InitializeComponent();
             ViewModel = viewModel;
@@ -105,6 +108,20 @@ namespace ChecklistTracker.Controls
             CounterBox.Width = itemLayout.Width;
             CounterBox.Height = itemLayout.Height;
             CounterBox.VerticalAlignment = VerticalAlignment.Center;
+            
+            if (focusShortcut != null)
+            {
+                App.GlobalHooks.Value.KeyPressed += (o, e) =>
+                {
+                    if (focusShortcut.Contains(e.Data.KeyCode))
+                    {
+                        this.DispatcherQueue.TryEnqueue(DispatcherQueuePriority.High, () =>
+                        {
+                            this.EntryBox.Focus(FocusState.Keyboard);
+                        });
+                    }
+                };
+            }
 
             this.EntryBox.TextChanged += OnTextModified;
             this.EntryBox.QuerySubmitted += OnQuerySubmitted;

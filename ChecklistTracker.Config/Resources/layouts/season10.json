@@ -169,7 +169,7 @@
                     "displayName": "Spawns",
                     "hidden": false,
                     "placeholderText": ":: Spawn ::",
-                    "shortcut": "c"
+                    "routingShortcut": "c"
                 },
                 {
                     "type": "hinttable",
@@ -190,7 +190,7 @@
                     "displayName": "Lights",
                     "hidden": false,
                     "placeholderText": ":: Light Arrows ::",
-                    "shortcut": "l"
+                    "routingShortcut": "l"
                 },
                 {
                     "type": "table",
@@ -232,7 +232,7 @@
                 },
                 {
                     "type": "hinttable",
-                    "shortcut": "d",
+                    "routingShortcut": "d",
                     "position": {
                         "x": 10,
                         "y": 236
@@ -271,7 +271,7 @@
                 },
                 {
                     "type": "hinttable",
-                    "shortcut": "s",
+                    "routingShortcut": "s",
                     "position": {
                         "x": 10,
                         "y": 288
@@ -330,7 +330,7 @@
                 {
                     "type": "hinttable",
                     "displayName": "Path Hints",
-                    "shortcut": "p",
+                    "routingShortcut": "p",
                     "position": {
                         "x": 10,
                         "y": 366
@@ -368,7 +368,7 @@
                 {
                     "type": "hinttable",
                     "displayName": "Foolish Hints",
-                    "shortcut": "b",
+                    "routingShortcut": "b",
                     "position": {
                         "x": 10,
                         "y": 470
@@ -388,7 +388,7 @@
                 {
                     "type": "hinttable",
                     "displayName": "Other Locations",
-                    "shortcut": "o",
+                    "routingShortcut": "o",
                     "position": {
                         "x": 10,
                         "y": 576
@@ -421,6 +421,10 @@
                     "padding": 2,
                     "color": "#ffffff",
                     "backgroundColor": "#777777",
+                    "focusShortcut": [
+                        "VcLeftShift",
+                        "VcRightShift"
+                    ],
                     "routedShortcuts": [
                         "p",
                         "b",

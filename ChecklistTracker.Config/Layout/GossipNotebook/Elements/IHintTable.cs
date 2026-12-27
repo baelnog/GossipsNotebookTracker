@@ -1,4 +1,6 @@
-﻿namespace ChecklistTracker.Config.Layout.GossipNotebook.Elements
+﻿using SharpHook.Data;
+
+namespace ChecklistTracker.Config.Layout.GossipNotebook.Elements
 {
     public interface IHintTable : ITextStyle
     {
@@ -20,9 +22,11 @@
 
         public string placeholderText { get; set; }
 
-        public string? shortcut { get; set; }
+        public string? routingShortcut { get; set; }
 
         public string[]? routedShortcuts { get; set; }
+
+        public HashSet<KeyCode>? focusShortcut { get; set; }
     }
 
     public enum HintType

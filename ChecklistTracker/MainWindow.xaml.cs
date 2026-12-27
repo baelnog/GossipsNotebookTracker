@@ -288,11 +288,12 @@ namespace ChecklistTracker
                                 labelsFilter: locationHintTable.labelsSet,
                                 allowOverflow: locationHintTable.allowScroll,
                                 placeholderText: locationHintTable.placeholderText,
-                                routedShortcuts: ShortcutRouter.Create(locationHintTable.routedShortcuts, shortcutKey));
+                                routedShortcuts: ShortcutRouter.Create(locationHintTable.routedShortcuts, shortcutKey),
+                                focusShortcut: locationHintTable.focusShortcut);
 
-                        if (locationHintTable.shortcut != null)
+                        if (locationHintTable.routingShortcut != null)
                         {
-                            shortcutKey[locationHintTable.shortcut] = tableControl;
+                            shortcutKey[locationHintTable.routingShortcut] = tableControl;
                         }
                         tableControl.SetPosition(hintTable.position);
                         this.Layout.Children.Add(tableControl);
@@ -367,7 +368,8 @@ namespace ChecklistTracker
                                 itemLayout: new LayoutParams(sometimesHintTable.itemSize[1], sometimesHintTable.itemSize[0], new Thickness(0)),
                                 padding: paddingObj,
                                 textStyle: textParams,
-                                placeholderText: sometimesHintTable.placeholderText)
+                                placeholderText: sometimesHintTable.placeholderText,
+                                focusShortcut: sometimesHintTable.focusShortcut)
                             {
                                 Width = elementWidth
                             };
@@ -377,9 +379,9 @@ namespace ChecklistTracker
                             tableControl.Children.Add(hintControl);
                         }
 
-                        if (sometimesHintTable.shortcut != null)
+                        if (sometimesHintTable.routingShortcut != null)
                         {
-                            shortcutKey[sometimesHintTable.shortcut] = new HintListRouter(hints);
+                            shortcutKey[sometimesHintTable.routingShortcut] = new HintListRouter(hints);
                         }
 
                         tableControl.Width = (elementWidth + paddingObj.Left + paddingObj.Right) * hintTable.columns + 1;

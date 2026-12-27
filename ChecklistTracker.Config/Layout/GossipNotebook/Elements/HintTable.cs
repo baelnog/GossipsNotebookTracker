@@ -1,5 +1,6 @@
 ﻿using Antlr4.Runtime.Dfa;
 using ChecklistTracker.Layout;
+using SharpHook.Data;
 using System.Text.Json.Serialization;
 
 namespace ChecklistTracker.Config.Layout.GossipNotebook.Elements
@@ -28,9 +29,11 @@ namespace ChecklistTracker.Config.Layout.GossipNotebook.Elements
         public bool dual { get; set; } = false;
         public bool allowScroll { get; set; } = false;
         public string placeholderText { get; set; } = "";
-        public string? shortcut { get; set; } = null;
+        public string? routingShortcut { get; set; } = null;
 
         public string[]? routedShortcuts { get; set; } = null;
+
+        public HashSet<KeyCode>? focusShortcut { get; set; } = null;
 
         [JsonPropertyName("fontSize")]
         public double? FontSize { get; set; }

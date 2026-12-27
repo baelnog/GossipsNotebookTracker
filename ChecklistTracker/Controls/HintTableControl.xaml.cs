@@ -4,12 +4,14 @@ using ChecklistTracker.Controls.Click;
 using ChecklistTracker.ViewModel;
 using CommunityToolkit.WinUI.Helpers;
 using Microsoft.UI;
+using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Media;
 using System;
 using System.ComponentModel;
 using Windows.ApplicationModel.DataTransfer;
+using Windows.System;
 using Windows.UI;
 
 namespace ChecklistTracker.Controls
@@ -69,7 +71,8 @@ namespace ChecklistTracker.Controls
             string[]? labelsFilter,
             bool allowOverflow = false,
             string placeholderText = "",
-            ShortcutRouter? routedShortcuts = null)
+            ShortcutRouter? routedShortcuts = null,
+            HashSet<SharpHook.Data.KeyCode>? focusShortcut = null)
         {
             InitializeComponent();
 
@@ -117,7 +120,8 @@ namespace ChecklistTracker.Controls
                     itemLayout: new LayoutParams(itemWidth, itemHeight, new Thickness(0)),
                     padding: Padding,
                     textStyle: textParams,
-                    placeholderText: placeholderText)
+                    placeholderText: placeholderText,
+                    focusShortcut: focusShortcut)
             {
                 Padding = new Thickness(0)
             };
