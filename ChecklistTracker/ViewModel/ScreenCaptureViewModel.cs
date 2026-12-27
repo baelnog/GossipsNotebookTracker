@@ -20,7 +20,7 @@ namespace ChecklistTracker.ViewModel
         public event PropertyChangedEventHandler? PropertyChanged;
 #pragma warning restore 67
 
-        private ObservableCollection<ScreenCapture> _Screenshots { get; set; }
+        private ObservableCollection<ScreenCapture> ScreenshotsInternal { get; set; }
 
         public AdvancedCollectionView Screenshots { get; set; }
         public LayoutParams LayoutParams { get; set; }
@@ -40,8 +40,8 @@ namespace ChecklistTracker.ViewModel
             ClipRegion = clipRegion;
             Dispatcher = dispatchQueue;
 
-            _Screenshots = [];
-            Screenshots = new AdvancedCollectionView(_Screenshots);
+            ScreenshotsInternal = [];
+            Screenshots = new AdvancedCollectionView(ScreenshotsInternal);
             Screenshots.SortDescriptions.Add(new SortDescription("Index", SortDirection.Descending));
 
             globalHooks.KeyPressed += (o, evt) =>
@@ -78,15 +78,16 @@ namespace ChecklistTracker.ViewModel
             var source = new SoftwareBitmapSource();
             var addBitmapTask = source.SetBitmapAsync(softBitmap).AsTask().ContinueWith(_ =>
             {
-                _Screenshots.Insert(0 ,new ScreenCapture(source, LayoutParams));
+                ScreenshotsInternal.Insert(0 ,new ScreenCapture(source, LayoutParams));
             });
         }
 
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Style", "IDE0060:Remove unused parameter", Justification = "It's a callback")]
         internal void OnItemClick(UIElement sender, object item, MouseButton button)
         {
             if (button == MouseButton.Middle && item is ScreenCapture screenCapture)
             {
-                _Screenshots.Remove(screenCapture);
+                ScreenshotsInternal.Remove(screenCapture);
             }
         }
     }

@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using ChecklistTracker.Config.Layout;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace ChecklistTracker.Layout.GossipNotebook

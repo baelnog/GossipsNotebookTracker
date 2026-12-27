@@ -1,4 +1,4 @@
-﻿namespace ChecklistTracker.Layout
+﻿namespace ChecklistTracker.Config.Layout
 {
     public interface IStyle : ITextStyle
     {

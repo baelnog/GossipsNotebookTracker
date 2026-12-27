@@ -1,4 +1,4 @@
-﻿namespace ChecklistTracker.UI.Config
+﻿namespace ChecklistTracker.Config
 {
 #pragma warning disable IDE1006 // Naming Styles
     public class HashFrogElement

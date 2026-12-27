@@ -1,6 +1,6 @@
+using ChecklistTracker.Config.Layout;
 using ChecklistTracker.Controls.Click;
 using ChecklistTracker.CoreUtils;
-using ChecklistTracker.Layout;
 using ChecklistTracker.ViewModel;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;

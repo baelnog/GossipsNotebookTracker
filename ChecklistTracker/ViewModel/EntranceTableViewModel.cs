@@ -1,5 +1,5 @@
-﻿using ChecklistTracker.CoreUtils;
-using ChecklistTracker.Layout;
+﻿using ChecklistTracker.Config.Layout;
+using ChecklistTracker.CoreUtils;
 using CommunityToolkit.WinUI.Collections;
 using System.Collections.ObjectModel;
 using AdvancedCollectionView = CommunityToolkit.WinUI.Collections.AdvancedCollectionView;

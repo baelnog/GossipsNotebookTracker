@@ -4,6 +4,8 @@ using ChecklistTracker.CoreUtils;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Media;
 
+#pragma warning disable 0060 // Unused parameter
+
 namespace ChecklistTracker.ViewModel
 {
     internal partial class SongViewModel : ItemViewModel, IDropProvider<ImageSource>
@@ -18,6 +20,7 @@ namespace ChecklistTracker.ViewModel
             QuickFillImages = quickFillImages;
         }
 
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Style", "IDE0060:Remove unused parameter", Justification = "It's a callback")]
         internal void OnSmallClick(UIElement sender, MouseButton button)
         {
             switch (button)
@@ -50,11 +53,6 @@ namespace ChecklistTracker.ViewModel
                 }
             }
             base.OnClick(sender, button);
-        }
-
-        internal void OnDropImage(UIElement sender, MouseButton button, ImageSource image)
-        {
-            BottomImage = image;
         }
 
         public void OnDataDroppedTo(ImageSource data)

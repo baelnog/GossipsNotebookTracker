@@ -1,6 +1,4 @@
-﻿using ChecklistTracker.Layout;
-
-namespace ChecklistTracker.Config.Layout.GossipNotebook.Elements
+﻿namespace ChecklistTracker.Config.Layout.GossipNotebook.Elements
 {
     public interface IHintTable : ITextStyle
     {

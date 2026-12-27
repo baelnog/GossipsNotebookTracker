@@ -1,4 +1,5 @@
-﻿using System.Text.Json.Serialization;
+﻿using ChecklistTracker.Config.Layout;
+using System.Text.Json.Serialization;
 
 namespace ChecklistTracker.Layout.GossipNotebook
 {

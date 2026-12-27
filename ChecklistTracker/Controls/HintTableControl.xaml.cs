@@ -1,6 +1,6 @@
 using ChecklistTracker.Config;
+using ChecklistTracker.Config.Layout;
 using ChecklistTracker.Controls.Click;
-using ChecklistTracker.Layout;
 using ChecklistTracker.ViewModel;
 using CommunityToolkit.WinUI.Helpers;
 using Microsoft.UI;
@@ -128,24 +128,10 @@ namespace ChecklistTracker.Controls
             {
                 DropHintControlProvider = this
             };
-            //clickCallbacks.OnDropHintControlCompleted = OnDropHint;
+
             this.ConfigureClickHandler(clickCallbacks);
 
             this.Layout.Children.Add(Entry);
-        }
-
-        HintControl OnDragHint(HintControl control, UIElement sender, MouseButton button)
-        {
-            if (button == MouseButton.Left)
-            {
-                RemoveHintControl(control);
-            }
-            return control;
-        }
-
-        void OnDropHint(UIElement sender, MouseButton button, HintControl dropped)
-        {
-            CopyHintControl(dropped);
         }
 
         void OnEnterLocation(AutoSuggestBox sender, AutoSuggestBoxQuerySubmittedEventArgs e)

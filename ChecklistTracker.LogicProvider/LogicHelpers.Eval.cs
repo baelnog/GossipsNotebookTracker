@@ -11,6 +11,7 @@ using System.Linq;
 
 using Access = ChecklistTracker.LogicProvider.AccessibilityExtensions;
 
+#pragma warning disable IDE1006 // Naming Styles
 namespace ChecklistTracker.LogicProvider
 {
     internal partial class LogicHelpers
@@ -321,12 +322,15 @@ namespace ChecklistTracker.LogicProvider
             return value1.AccessRules.Or(EvalAccessRuleAnyAge);
         }
 
-        Accessibility AtNight(string age)
+#pragma warning disable IDE0060 // Remove unused parameter
+        private static Accessibility AtNight(string age)
+#pragma warning restore IDE0060 // Remove unused parameter
         {
             // Hardcoded for now.
             return Accessibility.All;
         }
 
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Style", "IDE0060:Remove unused parameter", Justification = "<Pending>")]
         Accessibility At(string spotToCheck, ParserRuleContext arg1, string age)
         {
             return Access.Or(

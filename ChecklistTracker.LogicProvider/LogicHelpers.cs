@@ -4,7 +4,6 @@ using ChecklistTracker.Config;
 using ChecklistTracker.Config.Settings;
 using ChecklistTracker.Config.Settings.SettingsTypes;
 using ChecklistTracker.CoreUtils;
-using ChecklistTracker.LogicProvider.DataFiles.Settings;
 using System;
 using System.Collections.Concurrent;
 using System.Collections.Generic;

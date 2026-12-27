@@ -1,5 +1,5 @@
-﻿using ChecklistTracker.CoreUtils;
-using ChecklistTracker.Layout;
+﻿using ChecklistTracker.Config.Layout;
+using ChecklistTracker.CoreUtils;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 

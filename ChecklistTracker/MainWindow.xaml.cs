@@ -187,12 +187,16 @@ namespace ChecklistTracker
             this.Content.SetValue(FrameworkElement.WidthProperty, windowStyle.Width);
             this.Content.SetValue(FrameworkElement.HeightProperty, windowStyle.Height);
 
-            var width = windowStyle.Width ?? throw new ArgumentNullException("Window width is not set.");
-            var height = windowStyle.Height ?? throw new ArgumentNullException("Window height is not set.");
+            Contract.Assert(windowStyle.Width != null, $"Window width is not set.");
+            Contract.Assert(windowStyle.Height != null, $"Window height is not set.");
+            var width = windowStyle.Width.Value;
+            var height = windowStyle.Height.Value;
 
             SetWindowSize(width, height);
 
-            this.Layout.Background = new SolidColorBrush(windowStyle.TextBackgroundColor?.ToColor() ?? throw new ArgumentNullException("BackgroundColor is not set."));
+
+            Contract.Assert(windowStyle.TextBackgroundColor != null, $"BackgroundColor is not set.");
+            this.Layout.Background = new SolidColorBrush(windowStyle.TextBackgroundColor!.ToColor());
             this.Title = layout.Style.Title ?? style.Title;
 
             var shortcutKey = new Dictionary<string, IRoutable>();
@@ -210,7 +214,6 @@ namespace ChecklistTracker
                 else if (component is ElementTable compTable)
                 {
                     var columns = compTable.columns;
-                    var rows = (int)Math.Ceiling(1.0 * compTable.elements.Count() / columns);
                     var grid = new VariableSizedWrapGrid
                     {
                         MaximumRowsOrColumns = columns,
@@ -234,27 +237,18 @@ namespace ChecklistTracker
                         switch (type)
                         {
                             case ItemType.Song:
-                                if (item == null)
-                                {
-                                    throw new ArgumentNullException(nameof(item));
-                                }
+                                Contract.Assert(item != null, $"Param is null {nameof(item)}");
                                 elementControl = new SongControl(new SongViewModel(item, CheckListViewModel.GlobalInstance, quickFillImages), compTable.AllowStar, layoutParams);
                                 break;
                             case ItemType.Reward:
-                                if (item == null)
-                                {
-                                    throw new ArgumentNullException(nameof(item));
-                                }
+                                Contract.Assert(item != null, $"Param is null {nameof(item)}");
                                 elementControl = new RewardControl(new RewardViewModel(item, CheckListViewModel.GlobalInstance, "dungeons", 3, quickFillLabels), layoutParams, elementTextStyle);
                                 break;
                             case ItemType.Hint:
                                 elementControl = new HintStoneControl(new HintStoneViewModel(CheckListViewModel.GlobalInstance, element), layoutParams);
                                 break;
                             default:
-                                if (item == null)
-                                {
-                                    throw new ArgumentNullException(nameof(item));
-                                }
+                                Contract.Assert(item != null, $"Param is null {nameof(item)}");
                                 elementControl = new ElementControl(new ItemViewModel(item, CheckListViewModel.GlobalInstance), compTable.AllowStar, layoutParams, elementTextStyle);
                                 break;
 

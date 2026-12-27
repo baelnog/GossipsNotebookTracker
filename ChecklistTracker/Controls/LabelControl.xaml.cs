@@ -1,4 +1,4 @@
-using ChecklistTracker.Layout;
+using ChecklistTracker.Config.Layout;
 using ChecklistTracker.ViewModel;
 using Microsoft.UI.Xaml.Controls;
 using System.ComponentModel;

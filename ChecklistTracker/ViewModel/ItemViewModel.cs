@@ -98,19 +98,6 @@ namespace ChecklistTracker.ViewModel
             ShowStar = !ShowStar;
         }
 
-        internal ImageSource OnDragImage(UIElement sender, MouseButton button)
-        {
-            if (button == MouseButton.Left)
-            {
-                Collect();
-                return CurrentImage;
-            }
-            else
-            {
-                return ResourceFinder.FindItemImage(Item, 1);
-            }
-        }
-
         internal virtual void OnScroll(UIElement sender, int scrollAmount)
         {
             Collect(scrollAmount);

@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 
-namespace ChecklistTracker.LogicProvider.DataFiles.Settings
+namespace ChecklistTracker.CoreUtils
 {
     /// <summary>
     /// https://stackoverflow.com/questions/20544641/how-to-perform-thread-safe-function-memoization-in-c
