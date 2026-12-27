@@ -26,8 +26,12 @@ namespace ChecklistTracker
 
         private readonly Lazy<ScreenCaptureManager> ScreenCaptureManager;
 
-        [DisallowNull]
-        public static TaskPoolGlobalHook? GlobalHooks;
+        public static readonly Lazy<TaskPoolGlobalHook> GlobalHooks = new(() =>
+        {
+            var hooks = new TaskPoolGlobalHook();
+            hooks.RunAsync();
+            return hooks;
+        });
 
         private MainWindow? MainWindow;
 
@@ -50,8 +54,6 @@ namespace ChecklistTracker
         /// <param name="args">Details about the launch request and process.</param>
         protected override void OnLaunched(Microsoft.UI.Xaml.LaunchActivatedEventArgs args)
         {
-            GlobalHooks = new TaskPoolGlobalHook();
-            GlobalHooks.RunAsync();
 
             var config = TrackerConfig.Init().Result;
 
@@ -66,7 +68,7 @@ namespace ChecklistTracker
 
             MainWindow = new MainWindow(config, ScreenCaptureManager.Value);
             MainWindow.Activate();
-            MainWindow.AppWindow.Closing += (o, e) => GlobalHooks?.Stop();
+            MainWindow.AppWindow.Closing += (o, e) => GlobalHooks.Value.Stop();
 
             LayoutTracker();
 
