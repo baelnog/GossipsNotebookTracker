@@ -12,6 +12,7 @@
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
     <DefaultLanguage>en-US</DefaultLanguage>
     <DebugType>embedded</DebugType>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 
     <EnableMsixTooling>false</EnableMsixTooling>
 
