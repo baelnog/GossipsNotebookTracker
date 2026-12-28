@@ -201,7 +201,7 @@ namespace ChecklistTracker.Controls
                 }
             }
 
-            if (BaseLabelSet == null)
+            if (BaseLabelSet == null || text.IsWhiteSpace())
             {
                 return [];
             }
