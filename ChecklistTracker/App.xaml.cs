@@ -5,10 +5,12 @@ using ChecklistTracker.LogicProvider;
 using ChecklistTracker.ViewModel;
 using Microsoft.UI.Windowing;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Controls;
 using SharpHook;
 using System.Diagnostics.CodeAnalysis;
 using System.Diagnostics.Contracts;
 using System.Reflection;
+using System.Runtime.InteropServices;
 
 // To learn more about WinUI, the WinUI project structure,
 // and more about our project templates, see: http://aka.ms/winui-project-info.
@@ -33,7 +35,7 @@ namespace ChecklistTracker
             return hooks;
         });
 
-        private MainWindow? MainWindow;
+        private static MainWindow? MainWindow;
 
         /// <summary>
         /// Initializes the singleton application object.  This is the first line of authored code
@@ -117,6 +119,23 @@ namespace ChecklistTracker
         private void App_UnhandledException(object sender, Microsoft.UI.Xaml.UnhandledExceptionEventArgs e)
         {
             Logging.WriteLine("Exception caught " + e.Exception);
+        }
+
+        [DllImport("user32.dll")]
+        private static extern IntPtr SetForegroundWindow(IntPtr hwnd);
+
+        public static void SetWindowFocus(Window window)
+        {
+            var hWnd = WinRT.Interop.WindowNative.GetWindowHandle(window);
+            SetForegroundWindow(hWnd);
+        }
+        public static void SetWindowFocus()
+        {
+            if (MainWindow == null)
+            {
+                return;
+            }
+            SetWindowFocus(MainWindow);
         }
     }
 }

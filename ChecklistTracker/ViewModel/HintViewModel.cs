@@ -1,4 +1,5 @@
-﻿using ChecklistTracker.Controls.Click;
+﻿using ChecklistTracker.Config;
+using ChecklistTracker.Controls.Click;
 using ChecklistTracker.CoreUtils;
 using Microsoft.UI.Xaml;
 using System.Collections.Generic;
@@ -26,6 +27,8 @@ namespace ChecklistTracker.ViewModel
 
         internal ShortcutRouter? RoutedShortcuts { get; private set; }
 
+        public TrackerConfig Config { get; private set; }
+
         internal HintViewModel(
             CheckListViewModel viewModel,
             int leftItems = 0,
@@ -40,6 +43,7 @@ namespace ChecklistTracker.ViewModel
             bool isEntry = false,
             ShortcutRouter? routedShortcuts = null)
         {
+            Config = viewModel.Config;
             LeftStones = new ObservableCollection<HintStoneViewModel>();
             for (int i = 0; i < leftItems && leftIconSet != null; i++)
             {

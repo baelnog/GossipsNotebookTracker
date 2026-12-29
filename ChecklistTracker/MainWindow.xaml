@@ -35,6 +35,13 @@
                             Key="R" />
                     </MenuFlyoutItem.KeyboardAccelerators>
                 </MenuFlyoutItem>
+                <ToggleMenuFlyoutItem
+                    Text="Quick Input HotKey Enabled"
+                    IsChecked="{ x:Bind Config.UserConfig.QuickInputHotKeysEnabled, Mode=TwoWay }">
+                    <ToggleMenuFlyoutItem.KeyboardAccelerators>
+                        <KeyboardAccelerator Key="F10" />
+                    </ToggleMenuFlyoutItem.KeyboardAccelerators>
+                </ToggleMenuFlyoutItem>
             </MenuBarItem>
             <MenuBarItem Title="Checklist Settings" Visibility="Collapsed">
                 <MenuFlyoutItem Text="Load Settings..." Click="MenuLoadSettings"/>

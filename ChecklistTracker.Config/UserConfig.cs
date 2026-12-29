@@ -53,6 +53,9 @@ namespace ChecklistTracker.Config
             KeyCode.VcRightControl,
         ];
 
+        [JsonPropertyName("quickInputHotKeyEnabled")]
+        public bool QuickInputHotKeysEnabled { get; set; } = true;
+
         public event PropertyChangedEventHandler? PropertyChanged;
 
         public void SetLayout(string layoutPath)

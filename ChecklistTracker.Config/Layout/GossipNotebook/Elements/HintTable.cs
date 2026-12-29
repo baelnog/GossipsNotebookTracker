@@ -25,7 +25,7 @@ namespace ChecklistTracker.Config.Layout.GossipNotebook.Elements
         public bool showCounter { get; set; } = false;
         public bool showItems { get; set; } = true;
         public int itemCount { get; set; } = 4;
-        public int[] itemSize { get; set; } = { 24, 24 };
+        public int[] itemSize { get; set; } = [24, 24];
         public bool dual { get; set; } = false;
         public bool allowScroll { get; set; } = false;
         public string placeholderText { get; set; } = "";

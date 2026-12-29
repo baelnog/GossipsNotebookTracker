@@ -113,12 +113,16 @@ namespace ChecklistTracker.Controls
             {
                 App.GlobalHooks.Value.KeyPressed += (o, e) =>
                 {
-                    if (focusShortcut.Contains(e.Data.KeyCode))
+                    if (ViewModel.Config.UserConfig.QuickInputHotKeysEnabled)
                     {
-                        this.DispatcherQueue.TryEnqueue(DispatcherQueuePriority.High, () =>
+                        if (focusShortcut.Contains(e.Data.KeyCode))
                         {
-                            this.EntryBox.Focus(FocusState.Keyboard);
-                        });
+                            this.DispatcherQueue.TryEnqueue(DispatcherQueuePriority.High, () =>
+                            {
+                                App.SetWindowFocus();
+                                this.EntryBox.Focus(FocusState.Keyboard);
+                            });
+                        }
                     }
                 };
             }
