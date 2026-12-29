@@ -1,7 +1,7 @@
 {
 	"style": {
 		"title": "Fullscreen Screenshots",
-		"width": 580,
+		"width": 700,
 		"height": 1080,
 		"backgroundColor": "#000000"
 	},
@@ -11,11 +11,12 @@
 				{
 					"type": "screenshot",
 					"position": [ 0, 0 ],
-					"size": [ 1080, 575 ],
-					"screenshotSize": [ 325, 575 ],
+					"columns": 2,
+					"size": [ 1080, 700 ],
+					"screenshotSize": [ 195, 345 ],
 					"clipRegion": [
-						[25, 15],
-						[50, 70]
+						[ 25, 15 ],
+						[ 50, 70 ]
 					]
 				}
 			]
