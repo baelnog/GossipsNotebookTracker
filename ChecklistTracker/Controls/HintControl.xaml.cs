@@ -1,19 +1,12 @@
 using ChecklistTracker.Config.Layout;
 using ChecklistTracker.Controls.Click;
+using ChecklistTracker.CoreUtils;
 using ChecklistTracker.ViewModel;
-using CommunityToolkit.WinUI.Helpers;
-using Microsoft.UI;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
-using Microsoft.UI.Xaml.Media;
 using SharpHook.Data;
-using System;
-using System.Collections.Generic;
 using System.ComponentModel;
-using System.Linq;
-using Windows.UI;
-using static System.Net.Mime.MediaTypeNames;
 
 namespace ChecklistTracker.Controls
 {
@@ -83,8 +76,8 @@ namespace ChecklistTracker.Controls
                 {
                     BaseLabelSet = ViewModel.BaseLabelSet;
                     EntryBox.ItemsSource = ViewModel.BaseLabelSet;
-                    EntryBox.TextMemberPath = "name";
-                    EntryBox.DisplayMemberPath = "name";
+                    EntryBox.TextMemberPath = nameof(Config.Label.name);
+                    EntryBox.DisplayMemberPath = nameof(Config.Label.name);
                 }
                 EntryBox.Visibility = Visibility.Visible;
                 LabelBox.Visibility = Visibility.Collapsed;
@@ -127,10 +120,7 @@ namespace ChecklistTracker.Controls
                 };
             }
 
-            this.EntryBox.TextChanged += OnTextModified;
-            this.EntryBox.QuerySubmitted += OnQuerySubmitted;
-            this.EntryBox.SuggestionChosen += OnSuggestionChosen;
-            this.Width = totalWidth;// TextWidth + (ViewModel.RightStones.Count + ViewModel.LeftStones.Count) * itemLayout.Width + itemLayout.Padding.Left + itemLayout.Padding.Right;
+            this.Width = totalWidth;
         }
 
         internal AutoSuggestBox GetEntryBox()
@@ -186,7 +176,7 @@ namespace ChecklistTracker.Controls
                 {
                     return;
                 }
-                var text = entry.Text;
+                var text = entry.Text.ToString();
                 var route = GetRoute(ref text);
 
                 EntryBox.ItemsSource = (route as IAutoCompletable)?.GetAutoCompleteCandidates(text)
@@ -229,7 +219,7 @@ namespace ChecklistTracker.Controls
 
         void OnQuerySubmitted(AutoSuggestBox sender, AutoSuggestBoxQuerySubmittedEventArgs e)
         {
-            var text = this.EntryBox.Text;
+            var text = this.EntryBox.Text.ToString();
             var router = GetRoute(ref text);
 
             object selection = e.ChosenSuggestion;
@@ -270,37 +260,16 @@ namespace ChecklistTracker.Controls
                 }
             }
 
+            var result = rawText;
             if (selection is Config.Label chosenLabel)
             {
-                return prefix + chosenLabel.GetDisplay();
+                result = prefix + chosenLabel.GetDisplay();
             }
             else if (suggestions?.Count > 0 && suggestions.First() is Config.Label label)
             {
-                return prefix + label.GetDisplay();
+                result = prefix + label.GetDisplay();
             }
-            return rawText;
-        }
-
-        private void OnSuggestionChosen(AutoSuggestBox sender, AutoSuggestBoxSuggestionChosenEventArgs args)
-        {
-            var text = sender.Text;
-            var origText = text;
-            var router = GetRoute(ref text);
-            var prefix = origText[..^text.Length];
-            var selection = args.SelectedItem;
-
-            var newText = prefix;
-            if (router is IAutoCompletable autoRouter)
-            {
-                var afterPrefix = origText[(origText.IndexOf(' ') + 1)..];
-                newText += autoRouter.GetCompletedText(afterPrefix, selection, null);
-            }
-            else if (selection is Config.Label)
-            {
-                newText += GetCompletedText(origText, selection, null);
-            }
-
-            this.EntryBox.Text = newText;
+            return result;
         }
 
     }
